@@ -66,3 +66,6 @@ manuscripts/
 
 # Editor workspace state
 *.code-workspace
+
+# Cleanup / hygiene rules
+.venv*/

@@ -41,18 +41,23 @@ import csv
 import json
 import math
 import os
+import sys
 
 import numpy as np
 from scipy.optimize import curve_fit
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from core.constants import BETA_A, G_T_TRANSITION, K_TWO_BRANCH
+
 AU = 1.496e11
 M_SUN = 1.989e30
 G = 6.674e-11
-C = 299792458.0
-H0 = 70e3 / 3.085677581e22
-BETA = -1.0
-G_T = C * H0 / (2 * BETA**2)
-K = 16.03                       # two-branch coefficient, step_54
+BETA = BETA_A
+G_T = G_T_TRANSITION
+K = float(K_TWO_BRANCH)         # canonical two-branch coefficient from core.constants
 Q_ENV2_LEGACY = 0.432825484764543
 
 R_S_FIT = 2646.0

@@ -43,14 +43,21 @@ Outputs: results/outputs/020d_disk_ambient.json
 import json
 import math
 import os
+import sys
 
 import numpy as np
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from core.constants import G_T_TRANSITION, K_TWO_BRANCH
 
 G = 6.674e-11
 MSUN = 1.989e30
 PC = 3.0857e16
-GT = 3.400464162104563e-10
-K = 16.03
+GT = float(G_T_TRANSITION)
+K = float(K_TWO_BRANCH)
 UR = 0.163
 
 

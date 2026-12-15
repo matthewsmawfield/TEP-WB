@@ -70,7 +70,8 @@ def main():
         "step_020l_selection_safe_environment.py",
         "step_020m_eccentricity_mixture.py",
         "step_020n_purity_weighted_profiles.py",
-        "step_020o_jacobi_tide_bound.py"
+        "step_020o_jacobi_tide_bound.py",
+        "step_020p_joint_forward_model.py"
     ]
     
     for step in steps:

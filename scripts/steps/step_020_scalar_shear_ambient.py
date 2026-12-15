@@ -52,14 +52,18 @@ import time
 import numpy as np
 from scipy.optimize import brentq, curve_fit
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from core.constants import BETA_A, G_T_TRANSITION, K_TWO_BRANCH
+
 AU = 1.496e11
 M_SUN = 1.989e30
 G = 6.674e-11
-C = 299792458.0
-H0 = 70e3 / 3.085677581e22
-BETA = -1.0
-G_T = C * H0 / (2 * BETA ** 2)
-K = 16.03
+BETA = BETA_A
+G_T = float(G_T_TRANSITION)
+K = float(K_TWO_BRANCH)
 
 # solar-circle inputs (state provenance in output)
 R_SUN_KPC = 8.2
@@ -123,9 +127,10 @@ def embedded_profile_at(u0, sector):
     the orientation-mean y(r/r*) interpolant inputs."""
     m = load_step56()
     saved = {k: getattr(m, k) for k in
-             ("STARVE", "STARVE_LAM", "KPHI_C", "KPHI_PERT",
+             ("K", "STARVE", "STARVE_LAM", "KPHI_C", "KPHI_PERT",
               "PSI_FROZEN", "PHI0")}
     try:
+        m.K = K
         psi = m.solve_embedded(u0, sector)
         radii, ym = m.orient_mean_profile(psi)
         f0 = m.f_flux(abs(u0), sector)

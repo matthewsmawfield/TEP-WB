@@ -55,6 +55,8 @@ def run_claim_consistency_audit():
         "008_injection_recovery_summary.csv",
         "011_mond_efe_comparison.csv",
         "012_newtonian_forward_model_summary.csv",
+        "020m_eccentricity_mixture.json",
+        "020p_joint_forward_model.json",
     ]
     missing = [name for name in required if not (OUTPUTS / name).exists()]
     if missing:
@@ -92,7 +94,16 @@ def run_claim_consistency_audit():
         paper = str(version_meta.get("paper", "")).strip()
     except Exception:
         current_version = codename = paper = ""
-    generated_md = PROJECT_ROOT / f"{paper}-TEP-WB-v{current_version}-{codename}.md" if current_version else None
+    # The generated markdown carries a "D" prefix on the paper number
+    # (D13-TEP-WB-...) while VERSION.json stores the bare number; resolve by
+    # glob so the audit cannot silently skip when the prefix convention
+    # drifts.
+    generated_md = None
+    if current_version:
+        matches = sorted(PROJECT_ROOT.glob(
+            f"*TEP-WB-v{current_version}-{codename}.md"))
+        if matches:
+            generated_md = matches[0]
     generated = read_text(generated_md) if generated_md is not None else ""
 
     rows = []
@@ -181,6 +192,82 @@ def run_claim_consistency_audit():
         ),
     )
 
+    # Repaired joint-forward-model validation gates (step_020p).  These checks
+    # guard against silently reverting to the circular single-mock validation,
+    # diagonal proper-motion noise, or best-fit-only reporting.
+    joint = json.loads(read_text(OUTPUTS / "020p_joint_forward_model.json"))
+    joint_tiers = joint.get("tiers", {})
+    first_surface = None
+    if joint_tiers:
+        first_tier = next(iter(joint_tiers.values()))
+        if first_tier.get("strata"):
+            first_surface = first_tier["strata"][0].get("chi2_surface", {})
+    gates = joint.get("acceptance_gates", {})
+    tep_ens = gates.get("independent_tep_injection_ensemble", {})
+    newt_ens = gates.get("independent_newtonian_injection_ensemble", {})
+    add_check(
+        rows,
+        "joint_forward_model_covariance_and_surfaces",
+        "pmra_pmdec_corr" in joint.get("noise_covariance", {}).get("method", "")
+        and bool(first_surface.get("chi2_values"))
+        and bool(first_surface.get("degeneracy_correlations")),
+        "020p must use correlated pmra/pmdec noise and save chi2/degeneracy surfaces",
+    )
+    gof_rows = gates.get("absolute_goodness_of_fit", {}).get("rows", [])
+    add_check(
+        rows,
+        "joint_forward_model_absolute_gof_present",
+        len(gof_rows) == 10
+        and all("p_value" in row and "reduced_chi2" in row for row in gof_rows),
+        f"absolute GOF rows={len(gof_rows)} (expected 10 template-stratum surfaces)",
+    )
+    add_check(
+        rows,
+        "joint_forward_model_independent_ensembles",
+        tep_ens.get("n_realizations") == 20
+        and newt_ens.get("n_realizations") == 20
+        and "misspecified_interloper_template_ensemble" in gates
+        and tep_ens.get("detection_rate_delta_chi2_gt_30") == 1.0
+        and newt_ens.get("false_positive_rate_delta_chi2_gt_30") == 0.0,
+        (
+            f"TEP detection={tep_ens.get('detection_rate_delta_chi2_gt_30')}, "
+            f"Newtonian false positives={newt_ens.get('false_positive_rate_delta_chi2_gt_30')}, "
+            f"median |df0|={tep_ens.get('f0_abs_error_median')}"
+        ),
+    )
+    add_check(
+        rows,
+        "joint_forward_model_manuscript_honesty",
+        "4 of the 10" in manuscript_source
+        and "$f_0$" in manuscript_source
+        and "not independently identifiable" in manuscript_source,
+        "manuscript should report the 4/10 absolute-GOF result and f0 identifiability limit",
+        severity="warning",
+    )
+
+    # Superseded-value guards: literals from earlier pipeline iterations that
+    # must never resurface in the generated markdown. Each pair is a
+    # characteristic context string that is unambiguous outside its stale use.
+    stale_literals = [
+        ("1{,}073$, or $1{,}346", "stale AR(1) flat-null enumeration"),
+        ("$284$, or $451", "stale constant-boost enumeration"),
+        ("pm 792", "stale joint-fit low-z error"),
+        ("pm 366", "stale joint-fit high-z error"),
+    ]
+    for literal, label in stale_literals:
+        add_check(
+            rows,
+            f"no_stale_literal_{label.split()[1]}",
+            literal not in generated,
+            f"{label}: '{literal}' must be absent",
+        )
+
+    add_check(
+        rows,
+        "generated_markdown_found",
+        generated_md is not None and len(generated) > 0,
+        f"path={generated_md}",
+    )
     if generated:
         add_check(
             rows,
@@ -217,14 +304,16 @@ def run_claim_consistency_audit():
     add_check(
         rows,
         "root_citation_cff_version",
-        f"version: v{current_version}" in root_cff,
+        (f"version: v{current_version}" in root_cff
+         or f"version: \"v{current_version}" in root_cff),
         f"root CITATION.cff should have version v{current_version}",
     )
 
     add_check(
         rows,
         "site_citation_cff_version",
-        f"version: v{current_version}" in site_cff,
+        (f"version: v{current_version}" in site_cff
+         or f"version: \"v{current_version}" in site_cff),
         f"site CITATION.cff should have version v{current_version}",
     )
 

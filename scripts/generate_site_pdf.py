@@ -47,7 +47,7 @@ def load_citation_metadata():
             # Parse manually if yaml not available
             with open(citation_file, 'r') as f:
                 content = f.read()
-            version_match = re.search(r'version:\s*"?([^"\n]+)"?', content)
+            version_match = re.search(r'^version:\s*"?([^"\n]+)"?', content, re.MULTILINE)
             version_str = version_match.group(1).strip() if version_match else 'v0.1'
         
         # Parse version string like 'v0.1 (Sintra)'
@@ -102,7 +102,7 @@ def copy_pdf_to_docs(source_pdf: Path, docs_dir: Path):
     metadata = load_citation_metadata()
     version_str = f"v{metadata['version']}-{metadata['codename']}"
 
-    # Primary PDF name (D13-TEP-WB-v0.5-Kilifi.pdf format)
+    # Primary PDF name (D13-TEP-WB-v0.8-Kilifi.pdf format)
     target_name = f"D13-TEP-WB-{version_str}.pdf"
     target_path = docs_dir / target_name
     
@@ -122,7 +122,7 @@ def copy_pdf_to_root(source_pdf: Path, base_dir: Path):
     metadata = load_citation_metadata()
     version_str = f"v{metadata['version']}-{metadata['codename']}"
 
-    # Primary PDF name (D13-TEP-WB-v0.5-Kilifi.pdf format)
+    # Primary PDF name (D13-TEP-WB-v0.8-Kilifi.pdf format)
     target_name = f"D13-TEP-WB-{version_str}.pdf"
     target_path = base_dir / target_name
     

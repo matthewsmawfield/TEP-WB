@@ -5,6 +5,8 @@ numpy
 pandas
 pyarrow
 scipy
+numba  # optional acceleration for step_020p; NumPy fallback remains exact but slower
 matplotlib
 astropy
 pyyaml
+astroquery  # optional; LAMOST/VizieR cross-match (imported lazily)

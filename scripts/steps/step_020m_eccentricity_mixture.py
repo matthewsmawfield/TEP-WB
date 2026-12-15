@@ -8,7 +8,7 @@ chi2 is 144-424 on ~15 bins, while a uniform law gives 19-53.  This step
 makes the eccentricity distribution a FREE mixture rather than a fixed
 prior, fitting (w_thermal, w_superthermal, w_uniform) jointly with the
 ambient u0 per |Z| stratum on the selection-safe window, with common
-random numbers and the measured per-pair PM-error noise kernel.
+random numbers and the measured per-pair pmra/pmdec covariance kernel.
 
 Result: every stratum selects a near-pure uniform eccentricity
 distribution, the absolute-profile fits become near-perfect
@@ -51,6 +51,31 @@ def solve_kepler(ma, e):
     return Ev
 
 
+def relative_pm_covariance(df):
+    """Relative proper-motion covariance in (km/s)^2, C=C1+C2."""
+    scale = 4.74047e-3 * df['dist_pc'].to_numpy(dtype=float)
+    sr1 = df['pmra_error1'].to_numpy(dtype=float)
+    sr2 = df['pmra_error2'].to_numpy(dtype=float)
+    sd1 = df['pmdec_error1'].to_numpy(dtype=float)
+    sd2 = df['pmdec_error2'].to_numpy(dtype=float)
+    rho1 = np.clip(np.nan_to_num(
+        df['pmra_pmdec_corr1'].to_numpy(dtype=float), nan=0.0), -0.999, 0.999)
+    rho2 = np.clip(np.nan_to_num(
+        df['pmra_pmdec_corr2'].to_numpy(dtype=float), nan=0.0), -0.999, 0.999)
+    c11 = (sr1 ** 2 + sr2 ** 2) * scale ** 2
+    c22 = (sd1 ** 2 + sd2 ** 2) * scale ** 2
+    c12 = (rho1 * sr1 * sd1 + rho2 * sr2 * sd2) * scale ** 2
+    return c11, c12, c22
+
+
+def draw_correlated_noise(zra, zdec, c11, c12, c22):
+    """Correlated RA/Dec proper-motion noise by Cholesky factorization."""
+    l11 = np.sqrt(np.maximum(c11, 1e-30))
+    l21 = c12 / l11
+    l22 = np.sqrt(np.maximum(c22 - l21 ** 2, 0.0))
+    return l11 * zra, l21 * zra + l22 * zdec
+
+
 def run():
     print_status("Step 020m: free eccentricity-mixture + ambient fit "
                  "(s < 9 kAU)", "TITLE")
@@ -70,10 +95,7 @@ def run():
     qs = np.quantile(zpc, [0, .2, .4, .6, .8, 1.0])
     s = df['sep_AU'].values
     M = df['mass_total'].values
-    d = df['dist_pc'].values
-    sig_ra = 4.74047e-3 * np.hypot(df['pmra_error1'], df['pmra_error2']) * d
-    sig_dec = (4.74047e-3 * np.hypot(df['pmdec_error1'], df['pmdec_error2'])
-               * d)
+    c11, c12, c22 = relative_pm_covariance(df)
     vc2 = np.sqrt(G * MS * M / (s * AU)) / 1000
     n = len(s)
     rng = np.random.default_rng(SEED)
@@ -94,8 +116,9 @@ def run():
         ph = rng.uniform(0, 2 * np.pi, n)
         vpf = np.sqrt(np.cos(ph) ** 2 * cpsi ** 2 + np.sin(ph) ** 2)
         vt[tag] = vc3 * sf * vpf
-    nra = rng.standard_normal(n)
-    ndec = rng.standard_normal(n)
+    zra = rng.standard_normal(n)
+    zdec = rng.standard_normal(n)
+    noise_ra, noise_dec = draw_correlated_noise(zra, zdec, c11, c12, c22)
     ang = rng.uniform(0, 2 * np.pi, n)
     ca, sa = np.cos(ang), np.sin(ang)
     m1 = df['mass1_corr'].values
@@ -115,8 +138,9 @@ def run():
     out = {'description':
            'Free eccentricity-mixture (thermal/superthermal/uniform '
            'weights) + ambient u0 joint fit on the s<9kAU window, '
-           'common random numbers, measured per-pair PM-error noise '
-           'kernel. Newtonian+noise null evaluated under the same '
+           'common random numbers, measured per-pair relative pmra/pmdec '
+           'covariance kernel (C=C1+C2 including Gaia correlation '
+           'coefficients). Newtonian+noise null evaluated under the same '
            'best-fit mixture.',
            'u0_grid': U0_GRID.tolist(), 'strata': []}
     for i in range(5):
@@ -134,8 +158,8 @@ def run():
         best = (np.inf, None)
         for u0 in U0_GRID:
             fac = np.sqrt(1 + 2 * Y0[u0])
-            vtm = {t: np.sqrt((vt[t] * fac * ca + sig_ra * nra) ** 2
-                              + (vt[t] * fac * sa + sig_dec * ndec) ** 2)
+            vtm = {t: np.sqrt((vt[t] * fac * ca + noise_ra) ** 2
+                              + (vt[t] * fac * sa + noise_dec) ** 2)
                    / vc2 for t in vt}
             for wt in W_GRID:
                 for ws in W_GRID:
@@ -154,8 +178,8 @@ def run():
                         best = (c, (wt, ws, wu, u0))
         chi2, (wt, ws, wu, u0) = best
         # Newtonian+noise null under the same mixture
-        vnew = {t: np.sqrt((vt[t] * ca + sig_ra * nra) ** 2
-                           + (vt[t] * sa + sig_dec * ndec) ** 2) / vc2
+        vnew = {t: np.sqrt((vt[t] * ca + noise_ra) ** 2
+                           + (vt[t] * sa + noise_dec) ** 2) / vc2
                 for t in vt}
         vtmx = (wt * vnew['thermal'] + ws * vnew['superthermal']
                 + wu * vnew['uniform'])

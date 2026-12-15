@@ -1,5 +1,5 @@
-v0.7 (Kilifi) — 17 October 2026 — Master-action two-branch wide-binary joint test and ambient Galactic floor closure
+v0.8 (Kilifi) — 15 December 2026 — 2025-2026 wide-binary literature synthesis and joint eccentricity-screening forward model
 
-- Evaluated the Gaia DR3 wide-binary relative-velocity profile under the selected two-branch kinetic sector P_,X = k sqrt(xi) + 2xi (k = 16.03, g_t = cH_0/2 = 3.40 x 10^-10 m/s^2, zero free parameters), passing the joint test at 0.44 sigma on saturation amplitude (alpha_sat = 0.371 vs derived 4 sqrt(2)/k = 0.353) and 1.69 sigma on transition radius (R_s = 2,646 +/- 182 AU) while excluding the unit-term baseline and exponential-interpolation rival at ~30 sigma
-- Derived the isolated screening radius R_s = sqrt(GM/g_t) = 4.7 kAU at the sample mean mass, confirming the factor ~1.8 compression expected from embedding in the ambient Galactic floor (xi_env ~ 0.32-0.52)
-- Synchronized cross-paper references and the shared core library across the corpus
+- Synthesized the 2025-2026 Gaia DR3 wide-binary literature (Hernandez and Kroupa 2025; Chae et al. 2026; Cookson et al. 2026; Saad and Ting 2026), showing that anchoring a Newtonian baseline inside 1 to 30 kAU absorbs ~32% of the already-active chronometric transition
+- Evaluated the joint eccentricity-mixture and ambient-screening forward likelihood without circular bound-velocity truncation and documented the withdrawal of simulation-contaminated exclusion claims
+- Synchronized standalone chronometric screening terminology and companion citation versions

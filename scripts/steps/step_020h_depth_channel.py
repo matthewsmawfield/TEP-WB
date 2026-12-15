@@ -118,7 +118,7 @@ def run():
     # F = (k/sqrt2) |du| du the flux vector -> F(x) is exactly the
     # Newtonian-like field of the source set (charges q_i = GM_i/g_t),
     # and the field gradient is |du| = sqrt(sqrt2 |F| / k).
-    K = 16.03
+    K = s20d.K
     qF_sun = s20d.G * s20d.MSUN / s20d.GT          # m^2 per Msun
     # coherent vertical flux of the disk column, F_z = 2 pi G Sigma/g_t
     zz2 = np.linspace(0, 2000, 2001)

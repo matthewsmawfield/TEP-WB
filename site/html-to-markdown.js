@@ -158,9 +158,9 @@ class HTMLToMarkdownConverter {
             // Build header with metadata matching manuscript template format
             const title = manifest.title || 'Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries';
             const author = manifest.author || 'Matthew Lukin Smawfield';
-            const version = manifest.version || 'v0.6';
+            const version = manifest.version || 'v0.8';
             const firstPublished = manifest.first_published || '19 March 2026';
-            const lastUpdated = manifest.date || '17 August 2026';
+            const lastUpdated = manifest.date || '30 November 2026';
             const doi = manifest.doi || '10.5281/zenodo.19102061';
             
             const header = `# ${title}
@@ -176,11 +176,11 @@ DOI: ${doi}
             const markdown = header + this.htmlToMarkdown(allHtml);
             
             // Extract version and codename for the filename
-            const versionRaw = manifest.version || 'v0.7 (Kilifi)';
+            const versionRaw = manifest.version || 'v0.8 (Kilifi)';
             // Matches "v0.2 (Kilifi)" or "0.2 (Kilifi)" or "v0.2"
             const match = versionRaw.match(/^(v?[\d.]+)(?:\s*\(([^)]+)\))?$/);
             
-            let versionPart = 'v0.6';
+            let versionPart = 'v0.8';
             let codenamePart = 'Kilifi';
             
             if (match) {
