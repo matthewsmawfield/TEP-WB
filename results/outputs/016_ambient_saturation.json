@@ -1,0 +1,71 @@
+{
+  "g_t_m_s2": 3.4004641632065783e-10,
+  "beta_A": -1.0,
+  "inverse_implied_ambient": {
+    "canonical_fit": {
+      "alpha_sat": 0.366,
+      "S_eff_inf": 0.4329780000000002,
+      "vertex_product_convention": {
+        "S_env_implied": 0.6580106382118759,
+        "g_amb_implied_m_s2": 2.4514782425154274e-10
+      },
+      "single_vertex_convention": {
+        "S_env_implied": 0.4329780000000002,
+        "g_amb_implied_m_s2": 3.891394332105196e-10
+      }
+    },
+    "free_exponent_fit": {
+      "alpha_sat": 0.44,
+      "S_eff_inf": 0.5367999999999999,
+      "vertex_product_convention": {
+        "S_env_implied": 0.732666363360568,
+        "g_amb_implied_m_s2": 2.054054103293995e-10
+      },
+      "single_vertex_convention": {
+        "S_env_implied": 0.5367999999999999,
+        "g_amb_implied_m_s2": 3.158757048679082e-10
+      }
+    }
+  },
+  "forward_predicted": {
+    "Newtonian floor g=1.5e-10": {
+      "g_amb_m_s2": 1.5e-10,
+      "S_env": 0.8371118146756166,
+      "S_eff_inf_vertex_sq": 0.7007561902695039,
+      "alpha_sat_predicted": 0.5496813803291978
+    },
+    "corpus MW solar-circle benchmark g=2e-10": {
+      "g_amb_m_s2": 2e-10,
+      "S_env": 0.7429827301736801,
+      "S_eff_inf_vertex_sq": 0.5520233373363356,
+      "alpha_sat_predicted": 0.45053323804477885
+    },
+    "mid g=2.45e-10": {
+      "g_amb_m_s2": 2.45e-10,
+      "S_env": 0.6582820578683828,
+      "S_eff_inf_vertex_sq": 0.4333352677114329,
+      "alpha_sat_predicted": 0.36626151794700923
+    },
+    "high g=3.16e-10": {
+      "g_amb_m_s2": 3.16e-10,
+      "S_env": 0.5366043517036246,
+      "S_eff_inf_vertex_sq": 0.2879442302672673,
+      "alpha_sat_predicted": 0.2553439610459496
+    },
+    "transition scale g=g_t=3.40e-10": {
+      "g_amb_m_s2": 3.4004641632065783e-10,
+      "S_env": 0.5,
+      "S_eff_inf_vertex_sq": 0.25,
+      "alpha_sat_predicted": 0.22474487139158894
+    }
+  },
+  "residual_check": {
+    "observed_alpha_sat": 0.366,
+    "observed_alpha_sat_err": 0.012,
+    "corpus_benchmark_predicted": 0.45053323804477885,
+    "overshoot_ratio": 1.2309651312698875,
+    "implied_g_amb_vertex_sq": 2.4514782425154274e-10,
+    "implied_g_amb_single_vertex": 3.891394332105196e-10,
+    "interpretation": "Under the corpus's own R = S_env^2 y vertex-product structure, the benchmark ambient g_amb = 2e-10 m/s^2 predicts alpha_sat = 0.451 vs observed 0.366+-0.012: a ~23% overshoot \u2014 the plateau is a partial recovery, not the fully unsuppressed response.  Inverting the observed plateau gives g_amb ~ 2.45e-10-3.89e-10 m/s^2 (convention-dependent), i.e. the solar-circle ambient must lie somewhat above the bare Newtonian floor \u2014 consistent in order with a Newtonian baryonic background plus a temporal-landscape shear contribution. This is a consistency *read-out* of the ambient field, not an independent verification; closing it requires the ambient field to be predicted a priori by the Galactic temporal-landscape model."
+  }
+}

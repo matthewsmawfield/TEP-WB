@@ -1,0 +1,103 @@
+{
+  "strata": {
+    "midplane_z47": {
+      "J_z": 0.12321164760086822,
+      "u_z": 0.06145565360217792,
+      "u_gal": 0.17420045166322298,
+      "rho": 0.07549546010885855
+    },
+    "halo_z248": {
+      "J_z": 0.17427744711314438,
+      "u_z": 0.08277006196075506,
+      "u_gal": 0.1828110586288128,
+      "rho": 0.03086650004574917
+    }
+  },
+  "rho_ratio": 2.445870441966598,
+  "required_contrast_monopole_map": 2.0,
+  "channels": {
+    "global_galactic_shear": {
+      "u_mid": 0.17420045166322298,
+      "u_halo": 0.1828110586288128,
+      "contrast": 0.9528988725836703,
+      "note": "wrong sign AND too weak \u2014 cannot supply ordering"
+    },
+    "rho_pow_1over3_quartic_min": {
+      "contrast": 1.3473419013294499,
+      "note": "corpus Estimator B (V'(phi)~rho -> phi~rho^1/3)"
+    },
+    "rho_pow_1over2_kbranch_planar": {
+      "contrast": 1.56392788899188,
+      "note": "planar response on the linear k-branch: u ~ J^1/2"
+    },
+    "rho_pow_1_local_column": {
+      "contrast": 2.445870441966598,
+      "note": "u ~ rho at fixed local scale L"
+    },
+    "required_power": {
+      "n": 0.7749847411070558,
+      "note": "empirical ambient law u_eff ~ rho^n, n = 0.78"
+    }
+  },
+  "local_generated_field": {
+    "L=500pc": {
+      "J_loc_mid": 0.06482683697676336,
+      "u_loc_mid": 0.07537541610122803,
+      "u_loc_halo": 0.048253604989863044,
+      "u_eff_mid": 0.18980845795723686,
+      "u_eff_halo": 0.18907219137542403,
+      "contrast": 1.0038941029691189
+    },
+    "L=1000pc": {
+      "J_loc_mid": 0.12965367395352673,
+      "u_loc_mid": 0.10645206935540108,
+      "u_loc_halo": 0.06818124867422334,
+      "u_eff_mid": 0.2041515134152035,
+      "u_eff_halo": 0.1951116752728127,
+      "contrast": 1.0463316104981977
+    },
+    "L=2000pc": {
+      "J_loc_mid": 0.25930734790705345,
+      "u_loc_mid": 0.15025858043068252,
+      "u_loc_halo": 0.09630416414978804,
+      "u_eff_mid": 0.23005094729801653,
+      "u_eff_halo": 0.20662617256673113,
+      "contrast": 1.1133678973979941
+    }
+  },
+  "mass_covariate": {
+    "mtot_med_mid": 1.106,
+    "mtot_med_halo": 1.294,
+    "dRs_supplied_AU": 456,
+    "dRs_required_AU": 1860,
+    "alpha_direction": "wrong sign \u2014 heavier halo predicts smaller alpha, observed larger"
+  },
+  "stratum_joint_inversion_020e": {
+    "note": "per-stratum forward model (own mass marginals, own ambient pair profile from 020e, orientation-averaged <y>=2/3 y_perp+1/3 y_par)",
+    "midplane": {
+      "u0_fit": 0.2,
+      "alpha_pred": 0.236,
+      "Rs_pred": 2612,
+      "alpha_obs": 0.244,
+      "Rs_obs": 2821,
+      "alpha_err": 0.006,
+      "Rs_err": 214,
+      "alpha_sigma": 1.3,
+      "Rs_sigma": 1.0
+    },
+    "halo": {
+      "u0_fit": 0.11,
+      "alpha_pred": 0.414,
+      "Rs_pred": 4514,
+      "alpha_obs": 0.401,
+      "Rs_obs": 4681,
+      "alpha_err": 0.018,
+      "Rs_err": 428,
+      "alpha_sigma": 0.7,
+      "Rs_sigma": 0.4
+    },
+    "required_contrast": 1.82,
+    "required_power_n": 0.6704193226930593
+  },
+  "verdict": "each stratum closes with a SINGLE ambient (midplane u0=0.20 -> a=0.236,R=2612 vs 0.244,2821; halo u0=0.11 -> a=0.414,R=4514 vs 0.401,4681 \u2014 both within ~1.3 sigma).  The required environmental contrast is ~1.8 (ambient law u_eff ~ rho^0.67): global shear has wrong sign; local kpc-scale field ~1.1x; the k-branch planar projection rho^1/2 gives 1.56 (~14% low) and the local-column rho^1 gives 2.44 \u2014 the required power 0.67 sits between the physical candidate projections"
+}

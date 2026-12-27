@@ -17,7 +17,7 @@
 <p>The stellar masses are then calculated as:</p>
 
 <div class="equation">
-    \begin{equation} \label{eq:mass_correction} M = M_{solar}(M_G) \times (1 + \beta_{\rm MLR} \Delta C) \end{equation}
+ \begin{equation} \label{eq:mass_correction} M = M_{solar}(M_G) \times (1 + \beta_{\rm MLR} \Delta C) \end{equation}
 </div>
 
 <p>Here $M_{solar}(M_G)$ is the baseline solar-metallicity mass from the empirical main-sequence relations of Pecaut &amp; Mamajek (2013, updated 2022), and $\beta_{\rm MLR} \approx 1.5$ is a conservative color-mass coefficient. To avoid circularity, the pipeline calibrates $\beta_{\rm MLR}$ only from independent spectroscopic metallicities when a LAMOST or APOGEE cache is available; photometric [Fe/H] proxies derived from $\Delta C$ are retained for diagnostics but are not regressed back onto $\Delta C$. In the absence of an independent spectroscopic cache, the pipeline uses the external $\beta_{\rm MLR}=1.5\pm0.5$ prior and then stress-tests the environmental ordering with $\beta_{\rm MLR}=0$, $1$, $2$, and a quadratic correction. (This notation is kept distinct from the fundamental conformal coupling $\beta$ in $A(\phi)$.) The correction lowers the inferred masses of the bluer halo population and thereby restores a more accurate Newtonian baseline for the kinematic analysis.</p>

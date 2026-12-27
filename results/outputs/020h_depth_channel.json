@@ -1,0 +1,128 @@
+{
+  "verdict": "depth channel REJECTED as the ambient derivation",
+  "boundary_scan": [
+    {
+      "z_max_pc": 400,
+      "contrast_mid_over_halo": 6.266485216780965,
+      "exponent_vs_rho": 1.302750614917085
+    },
+    {
+      "z_max_pc": 500,
+      "contrast_mid_over_halo": 2.7922202238506784,
+      "exponent_vs_rho": 0.7337302243924427
+    },
+    {
+      "z_max_pc": 600,
+      "contrast_mid_over_halo": 2.0688497013183538,
+      "exponent_vs_rho": 0.5205390854272981
+    },
+    {
+      "z_max_pc": 800,
+      "contrast_mid_over_halo": 1.588793936469431,
+      "exponent_vs_rho": 0.3319459648892398
+    },
+    {
+      "z_max_pc": 1000,
+      "contrast_mid_over_halo": 1.4063077036526168,
+      "exponent_vs_rho": 0.2445726323211328
+    },
+    {
+      "z_max_pc": 1500,
+      "contrast_mid_over_halo": 1.2289275915804498,
+      "exponent_vs_rho": 0.1479066997608917
+    },
+    {
+      "z_max_pc": 2000,
+      "contrast_mid_over_halo": 1.1593575221752324,
+      "exponent_vs_rho": 0.10610027112637704
+    }
+  ],
+  "local_window_scan": [
+    {
+      "W_pc": 50,
+      "contrast_mid_over_halo": 0.6911223748305177,
+      "exponent_vs_rho": -0.2539082378381259
+    },
+    {
+      "W_pc": 100,
+      "contrast_mid_over_halo": 0.7266498216313175,
+      "exponent_vs_rho": -0.22011989066473323
+    },
+    {
+      "W_pc": 200,
+      "contrast_mid_over_halo": 0.77994806677742,
+      "exponent_vs_rho": -0.1720547451521878
+    },
+    {
+      "W_pc": 300,
+      "contrast_mid_over_halo": 0.9747878715415311,
+      "exponent_vs_rho": -0.019224082111360247
+    },
+    {
+      "W_pc": 500,
+      "contrast_mid_over_halo": 1.7532735530310986,
+      "exponent_vs_rho": 0.4206240362522061
+    }
+  ],
+  "disk_depth_field_amplitude_midplane": 5.741294015799204e-09,
+  "field_census": {
+    "z_med_pc": [
+      22,
+      68,
+      121,
+      196,
+      347
+    ],
+    "u_vertical_component": [
+      0.03000207792862473,
+      0.0499765250908465,
+      0.06288981706875148,
+      0.07418127699609865,
+      0.08640019975807069
+    ],
+    "u_discreteness_fluc": [
+      0.004119870203734157,
+      0.003930818216630537,
+      0.003725518080097071,
+      0.0034565262074039036,
+      0.0029842318886810766
+    ],
+    "u_galactic_inplane": 0.22202364362373952,
+    "u_total": [
+      0.22204215538547523,
+      0.22216600936117015,
+      0.22238011381862177,
+      0.2227121405382414,
+      0.2232857632008785
+    ],
+    "F_z": [
+      0.01020280572292576,
+      0.028310599077279185,
+      0.044830915782002566,
+      0.06237428179676437,
+      0.08461482112596679
+    ],
+    "F_R": 0.5587472500249299,
+    "note": "exact k-branch superposition: F obeys a linear Gauss law, |du| = sqrt(sqrt2|F|/k).  In-plane flux dominates (F_R~0.62) and is z-flat; F_z rises with z; discreteness ~50x short.  Total |du| ~0.23 flat -- right amplitude, wrong slope."
+  },
+  "measured_u_eff_alpha_channel": [
+    0.20460425877853503,
+    0.176576560927347,
+    0.1638043597276642,
+    0.13359322059272513,
+    0.11573856557385206
+  ],
+  "measured_exponent_alpha_channel": 0.39145279833387914,
+  "failure_modes": [
+    "exponent is an artifact of the outer boundary: 1.30 -> 0.11 over z_max = 400 -> 2000 pc",
+    "local-window depth (screening-column scale W<=300pc) has the wrong sign",
+    "field-value depth ~5e-9 amplitude: cannot act as a starvation ambient"
+  ],
+  "surviving": [
+    "measured law u_eff ~ rho^0.40 (step_020g, per-stratum mass kernels)",
+    "m_eff^2 ~ rho density coupling (model-exact)",
+    "k-branch planar u_z ~ J^1/2 structure",
+    "exact field census: every real-space |du| channel excluded (wrong sign, 40x short, or z-flat)",
+    "operative projection: in-medium truncation of the pair halo by the well network -- AUD-3 constraint slice"
+  ]
+}

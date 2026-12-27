@@ -1,0 +1,79 @@
+{
+  "constants": {
+    "g_t_m_s2": 3.4004641632065783e-10,
+    "beta_A": -1.0,
+    "formula": "R(pair) = S_Sigma(X_env)^2 * y(s), y(1+y^2(r*/r)^4)=1; hierarchical pairs (X_env = dominant member's field) -> R = y^3 ~ s^4; comparable-mass pairs (X_env = Galactic floor) -> R = S_env^2 y ~ s^(4/3); R_s(M) = sqrt(GM/g_t); S_Sigma(E) = [1+(g/g_t)^2]^-1"
+  },
+  "shell_radii_AU": {
+    "derived_1Msun": 4176.543471466523,
+    "derived_1p24Msun": 4650.801980048339,
+    "derived_Earth": 7.237282417186316,
+    "fitted_wb_1p24Msun": 2646.0,
+    "derived_over_fitted": 1.757672705989546
+  },
+  "shell_map": {
+    "Cassini conjunction 1.6 Rsun": {
+      "s_AU": 0.007440747617539452,
+      "regime": "hier",
+      "S_eff_derived_shell": 1.0073914531795935e-23,
+      "S_eff_measured_shell": 9.004702160809403e-23
+    },
+    "1 AU": {
+      "s_AU": 1.0,
+      "regime": "hier",
+      "S_eff_derived_shell": 3.2864385677636634e-15,
+      "S_eff_measured_shell": 2.9375801993946107e-14
+    },
+    "Saturn 9.5 AU": {
+      "s_AU": 9.5,
+      "regime": "hier",
+      "S_eff_derived_shell": 2.6760638730852535e-11,
+      "S_eff_measured_shell": 2.3912661004079197e-10
+    },
+    "Neptune 30 AU": {
+      "s_AU": 30.0,
+      "regime": "hier",
+      "S_eff_derived_shell": 2.658367120634827e-09,
+      "S_eff_measured_shell": 2.372675825233243e-08
+    },
+    "WB transition 2646 AU": {
+      "s_AU": 2646.0,
+      "regime": "comp",
+      "S_eff_derived_shell": 0.11167528013310944,
+      "S_eff_measured_shell": 0.18248214605183896
+    },
+    "Oort inner 1e4 AU": {
+      "s_AU": 10000.0,
+      "regime": "hier",
+      "S_eff_derived_shell": 0.918479829427874,
+      "S_eff_measured_shell": 0.9899247457965711
+    },
+    "Oort outer 1e5 AU": {
+      "s_AU": 100000.0,
+      "regime": "hier",
+      "S_eff_derived_shell": 0.9999908718242463,
+      "S_eff_measured_shell": 0.999998978784188
+    },
+    "Earth-Moon 384400 km": {
+      "s_AU": 0.0025695552897999903,
+      "regime": "hier",
+      "S_eff_derived_shell": 2.1943974308298422e-15
+    }
+  },
+  "amplitude_ledger": {
+    "alpha_sat": 0.366,
+    "extra_acceleration_over_gN": 0.8659560000000004,
+    "unscreened_response_over_gN": 2.0,
+    "S_eff_infty_implied": 0.4329780000000002,
+    "partial_recovery_fraction": 0.4329780000000002,
+    "S_body_per_star_implied": 0.6580106382118759,
+    "corpus_MW_ambient_S_Sigma": 0.7429827301736801
+  },
+  "environmental_S_Sigma": {
+    "Earth surface g=9.82": 1.1990945496795904e-21,
+    "GNSS orbit 26560 km g=0.565": 3.622259072833336e-19,
+    "Sun field at 1 AU": 3.2864874300529227e-15,
+    "MW solar-circle ambient g=2e-10": 0.7429827301736801,
+    "Void g=1e-12": 0.9999913519171886
+  }
+}

@@ -1,0 +1,3 @@
+mode,valid_iterations,observed_delta_chi2_vs_flat,observed_delta_chi2_vs_constant_boost,p_delta_chi2_vs_flat,p_delta_chi2_vs_constant_boost
+global,10000,14845.39357254864,3582.9476658134013,9.999000099990002e-05,9.999000099990002e-05
+within_distance_quartile,10000,14845.39357254864,3582.9476658134013,9.999000099990002e-05,9.999000099990002e-05

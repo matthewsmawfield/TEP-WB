@@ -1,0 +1,163 @@
+{
+  "n_checks": 26,
+  "n_failed_errors": 0,
+  "n_failed_warnings": 0,
+  "checks": [
+    {
+      "check": "beta_calibration_non_circular",
+      "passed": true,
+      "severity": "error",
+      "detail": "mode=literature_prior, p_value=None"
+    },
+    {
+      "check": "no_stale_core_fit_numbers",
+      "passed": true,
+      "severity": "error",
+      "detail": "stale R_s=2,583 or alpha=0.370 should not appear in component claims"
+    },
+    {
+      "check": "core_fit_numbers_present",
+      "passed": true,
+      "severity": "error",
+      "detail": "expected R_s=2{,}646, alpha=0.366"
+    },
+    {
+      "check": "model_comparison_current",
+      "passed": true,
+      "severity": "error",
+      "detail": "sigmoid_delta=+131.5, double_delta=-33.9, double_Rs=3{,}176"
+    },
+    {
+      "check": "mond_best_delta_current",
+      "passed": true,
+      "severity": "error",
+      "detail": "MOND narrative should match 011_mond_efe_comparison.csv best free-EFE result"
+    },
+    {
+      "check": "environment_ordering_documented",
+      "passed": true,
+      "severity": "warning",
+      "detail": "joint low/high=4912/3447; free low/high=2821/4681"
+    },
+    {
+      "check": "injection_recovery_hardened",
+      "passed": true,
+      "severity": "error",
+      "detail": "signal_detection=1.0; null_false_positive=0.0"
+    },
+    {
+      "check": "newtonian_forward_null_present",
+      "passed": true,
+      "severity": "error",
+      "detail": "best=thermal, outer_deficit=0.359, chi2=14530.6"
+    },
+    {
+      "check": "joint_forward_model_covariance_and_surfaces",
+      "passed": true,
+      "severity": "error",
+      "detail": "020p must use correlated pmra/pmdec noise and save chi2/degeneracy surfaces"
+    },
+    {
+      "check": "joint_forward_model_absolute_gof_present",
+      "passed": true,
+      "severity": "error",
+      "detail": "absolute GOF rows=10 (expected 10 template-stratum surfaces)"
+    },
+    {
+      "check": "joint_forward_model_independent_ensembles",
+      "passed": true,
+      "severity": "error",
+      "detail": "TEP detection=1.0, Newtonian false positives=0.0, median |df0|=0.06999999999999999"
+    },
+    {
+      "check": "joint_forward_model_manuscript_honesty",
+      "passed": true,
+      "severity": "warning",
+      "detail": "manuscript should report the 6/10 absolute-GOF result and f0 identifiability limit"
+    },
+    {
+      "check": "no_stale_literal_AR(1)",
+      "passed": true,
+      "severity": "error",
+      "detail": "stale AR(1) flat-null enumeration: '1{,}073$, or $1{,}346' must be absent"
+    },
+    {
+      "check": "no_stale_literal_constant-boost",
+      "passed": true,
+      "severity": "error",
+      "detail": "stale constant-boost enumeration: '$284$, or $451' must be absent"
+    },
+    {
+      "check": "no_stale_literal_joint-fit",
+      "passed": true,
+      "severity": "error",
+      "detail": "stale joint-fit low-z error: 'pm 792' must be absent"
+    },
+    {
+      "check": "no_stale_literal_joint-fit",
+      "passed": true,
+      "severity": "error",
+      "detail": "stale joint-fit high-z error: 'pm 366' must be absent"
+    },
+    {
+      "check": "generated_markdown_found",
+      "passed": true,
+      "severity": "error",
+      "detail": "path=/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-WB/D13-TEP-WB-v0.9-Kilifi.md"
+    },
+    {
+      "check": "generated_markdown_matches_core_claims",
+      "passed": true,
+      "severity": "warning",
+      "detail": "generated markdown should be rebuilt after component/output changes"
+    },
+    {
+      "check": "version_txt_current",
+      "passed": true,
+      "severity": "error",
+      "detail": "version.txt first line should be the current release (v0.9)"
+    },
+    {
+      "check": "root_citation_bib_volume",
+      "passed": true,
+      "severity": "error",
+      "detail": "root CITATION.bib should have volume = {13}"
+    },
+    {
+      "check": "site_citation_bib_volume",
+      "passed": true,
+      "severity": "error",
+      "detail": "site CITATION.bib should have volume = {13}"
+    },
+    {
+      "check": "root_citation_cff_version",
+      "passed": true,
+      "severity": "error",
+      "detail": "root CITATION.cff should have version v0.9"
+    },
+    {
+      "check": "site_citation_cff_version",
+      "passed": true,
+      "severity": "error",
+      "detail": "site CITATION.cff should have version v0.9"
+    },
+    {
+      "check": "version_json_current",
+      "passed": true,
+      "severity": "error",
+      "detail": "VERSION.json should have version 0.9"
+    },
+    {
+      "check": "manifest_json_current",
+      "passed": true,
+      "severity": "error",
+      "detail": "site/manifest.json should have version v0.9"
+    },
+    {
+      "check": "zenodo_description_current",
+      "passed": true,
+      "severity": "warning",
+      "detail": "zenodo.txt should contain current core claims"
+    }
+  ]
+}

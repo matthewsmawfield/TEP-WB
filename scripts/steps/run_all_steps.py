@@ -71,7 +71,8 @@ def main():
         "step_020m_eccentricity_mixture.py",
         "step_020n_purity_weighted_profiles.py",
         "step_020o_jacobi_tide_bound.py",
-        "step_020p_joint_forward_model.py"
+        "step_020p_joint_forward_model.py",
+        "step_020q_audit_critics_cuts.py"
     ]
     
     for step in steps:

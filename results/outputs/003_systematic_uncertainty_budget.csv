@@ -1,0 +1,6 @@
+source,r_s_uncertainty_au,method
+Statistical_fit,182.32622500216758,Covariance_matrix
+Jackknife_stability,238.238334039149,Leave_one_out
+Model_choice,529.7144000710755,Alternative_models
+Total_systematic,580.8225627921221,Quadrature_sum
+TOTAL,608.7673626040983,Stat_plus_sys

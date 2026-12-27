@@ -1,0 +1,27 @@
+check,passed,severity,detail
+beta_calibration_non_circular,True,error,"mode=literature_prior, p_value=None"
+no_stale_core_fit_numbers,True,error,"stale R_s=2,583 or alpha=0.370 should not appear in component claims"
+core_fit_numbers_present,True,error,"expected R_s=2{,}646, alpha=0.366"
+model_comparison_current,True,error,"sigmoid_delta=+131.5, double_delta=-33.9, double_Rs=3{,}176"
+mond_best_delta_current,True,error,MOND narrative should match 011_mond_efe_comparison.csv best free-EFE result
+environment_ordering_documented,True,warning,joint low/high=4912/3447; free low/high=2821/4681
+injection_recovery_hardened,True,error,signal_detection=1.0; null_false_positive=0.0
+newtonian_forward_null_present,True,error,"best=thermal, outer_deficit=0.359, chi2=14530.6"
+joint_forward_model_covariance_and_surfaces,True,error,020p must use correlated pmra/pmdec noise and save chi2/degeneracy surfaces
+joint_forward_model_absolute_gof_present,True,error,absolute GOF rows=10 (expected 10 template-stratum surfaces)
+joint_forward_model_independent_ensembles,True,error,"TEP detection=1.0, Newtonian false positives=0.0, median |df0|=0.06999999999999999"
+joint_forward_model_manuscript_honesty,True,warning,manuscript should report the 6/10 absolute-GOF result and f0 identifiability limit
+no_stale_literal_AR(1),True,error,"stale AR(1) flat-null enumeration: '1{,}073$, or $1{,}346' must be absent"
+no_stale_literal_constant-boost,True,error,"stale constant-boost enumeration: '$284$, or $451' must be absent"
+no_stale_literal_joint-fit,True,error,stale joint-fit low-z error: 'pm 792' must be absent
+no_stale_literal_joint-fit,True,error,stale joint-fit high-z error: 'pm 366' must be absent
+generated_markdown_found,True,error,path=/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-WB/D13-TEP-WB-v0.9-Kilifi.md
+generated_markdown_matches_core_claims,True,warning,generated markdown should be rebuilt after component/output changes
+version_txt_current,True,error,version.txt first line should be the current release (v0.9)
+root_citation_bib_volume,True,error,root CITATION.bib should have volume = {13}
+site_citation_bib_volume,True,error,site CITATION.bib should have volume = {13}
+root_citation_cff_version,True,error,root CITATION.cff should have version v0.9
+site_citation_cff_version,True,error,site CITATION.cff should have version v0.9
+version_json_current,True,error,VERSION.json should have version 0.9
+manifest_json_current,True,error,site/manifest.json should have version v0.9
+zenodo_description_current,True,warning,zenodo.txt should contain current core claims

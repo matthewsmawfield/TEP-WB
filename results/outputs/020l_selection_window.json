@@ -1,0 +1,554 @@
+{
+  "method": "TEP y(d/r*,u0) through per-pair PM-noise kernel; chi2 restricted to bins < 9 kAU (selection-insensitive window, step_020k); absolute (unnormalised) and self-normalised conventions; four eccentricity laws",
+  "s_max_window_au": 9000.0,
+  "u0_grid": [
+    0.05,
+    0.060000000000000005,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12000000000000001,
+    0.13,
+    0.14,
+    0.15000000000000002,
+    0.16,
+    0.16999999999999998,
+    0.18,
+    0.19,
+    0.2,
+    0.21000000000000002,
+    0.22000000000000003,
+    0.22999999999999998,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.35,
+    0.39999999999999997,
+    0.44999999999999996,
+    0.5,
+    0.5499999999999999,
+    0.6,
+    0.6499999999999999,
+    0.7,
+    0.75,
+    0.7999999999999999,
+    0.8499999999999999,
+    0.8999999999999999,
+    0.95,
+    0.9999999999999999,
+    1.0499999999999998,
+    1.0999999999999999,
+    1.15,
+    1.2,
+    1.25,
+    1.2999999999999998,
+    1.3499999999999999,
+    1.4,
+    1.4499999999999997,
+    1.5
+  ],
+  "eccentricity_laws": {
+    "circular": {
+      "strata": [
+        {
+          "stratum": 1,
+          "median_z_pc": 21.930763055289653,
+          "n_pairs": 67674,
+          "n_bins_window": 15,
+          "absolute": {
+            "chi2_newton": 229.0654659714491,
+            "best_u0": 1.15,
+            "u0_lo_1sig": 1.0999999999999999,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 822.3425085472322,
+            "delta_chi2_vs_newton": -593.2770425757831,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 692.8812307744868,
+            "best_u0": 0.25,
+            "u0_lo_1sig": 0.24,
+            "u0_hi_1sig": 0.26,
+            "chi2_min": 7.708287070050027,
+            "delta_chi2_vs_newton": 685.1729437044368,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 2,
+          "median_z_pc": 67.69871852938792,
+          "n_pairs": 67673,
+          "n_bins_window": 14,
+          "absolute": {
+            "chi2_newton": 345.1802067810442,
+            "best_u0": 1.15,
+            "u0_lo_1sig": 1.0999999999999999,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 1024.903001155821,
+            "delta_chi2_vs_newton": -679.7227943747766,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 846.8703159697486,
+            "best_u0": 0.2,
+            "u0_lo_1sig": 0.2,
+            "u0_hi_1sig": 0.21000000000000002,
+            "chi2_min": 18.843107344740666,
+            "delta_chi2_vs_newton": 828.0272086250079,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 3,
+          "median_z_pc": 120.8416839637219,
+          "n_pairs": 67674,
+          "n_bins_window": 13,
+          "absolute": {
+            "chi2_newton": 223.87394976795682,
+            "best_u0": 1.15,
+            "u0_lo_1sig": 1.0999999999999999,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 683.9987894498655,
+            "delta_chi2_vs_newton": -460.1248396819087,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 940.9933554166345,
+            "best_u0": 0.18,
+            "u0_lo_1sig": 0.18,
+            "u0_hi_1sig": 0.18,
+            "chi2_min": 60.195858012816224,
+            "delta_chi2_vs_newton": 880.7974974038183,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 4,
+          "median_z_pc": 195.42442840178032,
+          "n_pairs": 67673,
+          "n_bins_window": 12,
+          "absolute": {
+            "chi2_newton": 186.64109065996686,
+            "best_u0": 1.0999999999999999,
+            "u0_lo_1sig": 1.0999999999999999,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 354.3809635035659,
+            "delta_chi2_vs_newton": -167.73987284359904,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 416.63245659057685,
+            "best_u0": 0.3,
+            "u0_lo_1sig": 0.29,
+            "u0_hi_1sig": 0.35,
+            "chi2_min": 37.646841873343874,
+            "delta_chi2_vs_newton": 378.985614717233,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 5,
+          "median_z_pc": 345.96170812194293,
+          "n_pairs": 67674,
+          "n_bins_window": 11,
+          "absolute": {
+            "chi2_newton": 385.70423132765353,
+            "best_u0": 1.0999999999999999,
+            "u0_lo_1sig": 1.0999999999999999,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 100.08838278979576,
+            "delta_chi2_vs_newton": 285.6158485378578,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 565.9429084997669,
+            "best_u0": 0.22000000000000003,
+            "u0_lo_1sig": 0.21000000000000002,
+            "u0_hi_1sig": 0.22000000000000003,
+            "chi2_min": 10.984734539223767,
+            "delta_chi2_vs_newton": 554.9581739605431,
+            "at_grid_edge": false
+          }
+        }
+      ]
+    },
+    "uniform": {
+      "strata": [
+        {
+          "stratum": 1,
+          "median_z_pc": 21.930763055289653,
+          "n_pairs": 67674,
+          "n_bins_window": 15,
+          "absolute": {
+            "chi2_newton": 629.196695085218,
+            "best_u0": 0.44999999999999996,
+            "u0_lo_1sig": 0.44999999999999996,
+            "u0_hi_1sig": 0.5,
+            "chi2_min": 21.42758539397279,
+            "delta_chi2_vs_newton": 607.7691096912453,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 414.3603260594979,
+            "best_u0": 0.35,
+            "u0_lo_1sig": 0.35,
+            "u0_hi_1sig": 0.35,
+            "chi2_min": 9.498131007305446,
+            "delta_chi2_vs_newton": 404.8621950521924,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 2,
+          "median_z_pc": 67.69871852938792,
+          "n_pairs": 67673,
+          "n_bins_window": 14,
+          "absolute": {
+            "chi2_newton": 608.1676829638632,
+            "best_u0": 0.5,
+            "u0_lo_1sig": 0.44999999999999996,
+            "u0_hi_1sig": 0.5,
+            "chi2_min": 39.18260985040283,
+            "delta_chi2_vs_newton": 568.9850731134603,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 689.1812635615058,
+            "best_u0": 0.22999999999999998,
+            "u0_lo_1sig": 0.22000000000000003,
+            "u0_hi_1sig": 0.24,
+            "chi2_min": 24.26787102318683,
+            "delta_chi2_vs_newton": 664.913392538319,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 3,
+          "median_z_pc": 120.8416839637219,
+          "n_pairs": 67674,
+          "n_bins_window": 13,
+          "absolute": {
+            "chi2_newton": 808.7740252852726,
+            "best_u0": 0.39999999999999997,
+            "u0_lo_1sig": 0.35,
+            "u0_hi_1sig": 0.39999999999999997,
+            "chi2_min": 19.739555225739437,
+            "delta_chi2_vs_newton": 789.0344700595332,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 556.2743694384047,
+            "best_u0": 0.24,
+            "u0_lo_1sig": 0.22999999999999998,
+            "u0_hi_1sig": 0.25,
+            "chi2_min": 30.96447712356379,
+            "delta_chi2_vs_newton": 525.3098923148409,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 4,
+          "median_z_pc": 195.42442840178032,
+          "n_pairs": 67673,
+          "n_bins_window": 12,
+          "absolute": {
+            "chi2_newton": 1094.0172323003808,
+            "best_u0": 0.28,
+            "u0_lo_1sig": 0.27,
+            "u0_hi_1sig": 0.29,
+            "chi2_min": 26.429920212763506,
+            "delta_chi2_vs_newton": 1067.5873120876172,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 275.2369849195827,
+            "best_u0": 0.39999999999999997,
+            "u0_lo_1sig": 0.35,
+            "u0_hi_1sig": 0.39999999999999997,
+            "chi2_min": 28.64952615239727,
+            "delta_chi2_vs_newton": 246.58745876718544,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 5,
+          "median_z_pc": 345.96170812194293,
+          "n_pairs": 67674,
+          "n_bins_window": 11,
+          "absolute": {
+            "chi2_newton": 1846.863019638135,
+            "best_u0": 0.16,
+            "u0_lo_1sig": 0.16,
+            "u0_hi_1sig": 0.16,
+            "chi2_min": 44.983361413826835,
+            "delta_chi2_vs_newton": 1801.8796582243083,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 606.391546038596,
+            "best_u0": 0.2,
+            "u0_lo_1sig": 0.19,
+            "u0_hi_1sig": 0.2,
+            "chi2_min": 23.051271014708473,
+            "delta_chi2_vs_newton": 583.3402750238874,
+            "at_grid_edge": false
+          }
+        }
+      ]
+    },
+    "thermal": {
+      "strata": [
+        {
+          "stratum": 1,
+          "median_z_pc": 21.930763055289653,
+          "n_pairs": 67674,
+          "n_bins_window": 15,
+          "absolute": {
+            "chi2_newton": 1770.2989289946588,
+            "best_u0": 0.18,
+            "u0_lo_1sig": 0.18,
+            "u0_hi_1sig": 0.18,
+            "chi2_min": 164.01598662454902,
+            "delta_chi2_vs_newton": 1606.2829423701098,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 212.7184419579414,
+            "best_u0": 0.5499999999999999,
+            "u0_lo_1sig": 0.5,
+            "u0_hi_1sig": 0.5499999999999999,
+            "chi2_min": 20.47367601701335,
+            "delta_chi2_vs_newton": 192.24476594092803,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 2,
+          "median_z_pc": 67.69871852938792,
+          "n_pairs": 67673,
+          "n_bins_window": 14,
+          "absolute": {
+            "chi2_newton": 1707.2541748173883,
+            "best_u0": 0.18,
+            "u0_lo_1sig": 0.18,
+            "u0_hi_1sig": 0.19,
+            "chi2_min": 127.92337067216509,
+            "delta_chi2_vs_newton": 1579.3308041452233,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 445.1359455452564,
+            "best_u0": 0.3,
+            "u0_lo_1sig": 0.3,
+            "u0_hi_1sig": 0.3,
+            "chi2_min": 20.420074098534926,
+            "delta_chi2_vs_newton": 424.71587144672145,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 3,
+          "median_z_pc": 120.8416839637219,
+          "n_pairs": 67674,
+          "n_bins_window": 13,
+          "absolute": {
+            "chi2_newton": 2000.096091564708,
+            "best_u0": 0.16,
+            "u0_lo_1sig": 0.15000000000000002,
+            "u0_hi_1sig": 0.16,
+            "chi2_min": 216.1247360562328,
+            "delta_chi2_vs_newton": 1783.9713555084754,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 418.71846999459416,
+            "best_u0": 0.3,
+            "u0_lo_1sig": 0.29,
+            "u0_hi_1sig": 0.3,
+            "chi2_min": 28.292721666783187,
+            "delta_chi2_vs_newton": 390.425748327811,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 4,
+          "median_z_pc": 195.42442840178032,
+          "n_pairs": 67673,
+          "n_bins_window": 12,
+          "absolute": {
+            "chi2_newton": 2386.0031531406385,
+            "best_u0": 0.14,
+            "u0_lo_1sig": 0.14,
+            "u0_hi_1sig": 0.14,
+            "chi2_min": 289.77908979165346,
+            "delta_chi2_vs_newton": 2096.224063348985,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 178.78087013960112,
+            "best_u0": 0.5,
+            "u0_lo_1sig": 0.5,
+            "u0_hi_1sig": 0.5499999999999999,
+            "chi2_min": 24.331283030520964,
+            "delta_chi2_vs_newton": 154.44958710908014,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 5,
+          "median_z_pc": 345.96170812194293,
+          "n_pairs": 67674,
+          "n_bins_window": 11,
+          "absolute": {
+            "chi2_newton": 3211.387183225635,
+            "best_u0": 0.05,
+            "u0_lo_1sig": 0.05,
+            "u0_hi_1sig": 0.08,
+            "chi2_min": 381.0704423204687,
+            "delta_chi2_vs_newton": 2830.316740905166,
+            "at_grid_edge": true
+          },
+          "normalised": {
+            "chi2_newton": 389.76840836642344,
+            "best_u0": 0.25,
+            "u0_lo_1sig": 0.24,
+            "u0_hi_1sig": 0.27,
+            "chi2_min": 19.53137427437916,
+            "delta_chi2_vs_newton": 370.23703409204427,
+            "at_grid_edge": false
+          }
+        }
+      ]
+    },
+    "superthermal": {
+      "strata": [
+        {
+          "stratum": 1,
+          "median_z_pc": 21.930763055289653,
+          "n_pairs": 67674,
+          "n_bins_window": 15,
+          "absolute": {
+            "chi2_newton": 2879.8083885175824,
+            "best_u0": 0.12000000000000001,
+            "u0_lo_1sig": 0.12000000000000001,
+            "u0_hi_1sig": 0.12000000000000001,
+            "chi2_min": 568.4155925180866,
+            "delta_chi2_vs_newton": 2311.392795999496,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 101.74844445084729,
+            "best_u0": 1.0499999999999998,
+            "u0_lo_1sig": 0.95,
+            "u0_hi_1sig": 1.5,
+            "chi2_min": 26.300255174923194,
+            "delta_chi2_vs_newton": 75.4481892759241,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 2,
+          "median_z_pc": 67.69871852938792,
+          "n_pairs": 67673,
+          "n_bins_window": 14,
+          "absolute": {
+            "chi2_newton": 2729.100178654241,
+            "best_u0": 0.12000000000000001,
+            "u0_lo_1sig": 0.12000000000000001,
+            "u0_hi_1sig": 0.13,
+            "chi2_min": 498.68301342478077,
+            "delta_chi2_vs_newton": 2230.4171652294604,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 302.0538202696915,
+            "best_u0": 0.39999999999999997,
+            "u0_lo_1sig": 0.39999999999999997,
+            "u0_hi_1sig": 0.39999999999999997,
+            "chi2_min": 19.347420869380603,
+            "delta_chi2_vs_newton": 282.70639940031094,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 3,
+          "median_z_pc": 120.8416839637219,
+          "n_pairs": 67674,
+          "n_bins_window": 13,
+          "absolute": {
+            "chi2_newton": 3082.19647611341,
+            "best_u0": 0.1,
+            "u0_lo_1sig": 0.1,
+            "u0_hi_1sig": 0.11,
+            "chi2_min": 666.0913079248041,
+            "delta_chi2_vs_newton": 2416.1051681886056,
+            "at_grid_edge": false
+          },
+          "normalised": {
+            "chi2_newton": 338.4642198657331,
+            "best_u0": 0.35,
+            "u0_lo_1sig": 0.35,
+            "u0_hi_1sig": 0.35,
+            "chi2_min": 30.557669520739132,
+            "delta_chi2_vs_newton": 307.906550344994,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 4,
+          "median_z_pc": 195.42442840178032,
+          "n_pairs": 67673,
+          "n_bins_window": 12,
+          "absolute": {
+            "chi2_newton": 3479.9041964951657,
+            "best_u0": 0.05,
+            "u0_lo_1sig": 0.05,
+            "u0_hi_1sig": 0.08,
+            "chi2_min": 738.4244573752209,
+            "delta_chi2_vs_newton": 2741.479739119945,
+            "at_grid_edge": true
+          },
+          "normalised": {
+            "chi2_newton": 120.38123071152192,
+            "best_u0": 0.7,
+            "u0_lo_1sig": 0.6499999999999999,
+            "u0_hi_1sig": 0.75,
+            "chi2_min": 22.07268344891798,
+            "delta_chi2_vs_newton": 98.30854726260394,
+            "at_grid_edge": false
+          }
+        },
+        {
+          "stratum": 5,
+          "median_z_pc": 345.96170812194293,
+          "n_pairs": 67674,
+          "n_bins_window": 11,
+          "absolute": {
+            "chi2_newton": 4275.9472132679875,
+            "best_u0": 0.05,
+            "u0_lo_1sig": 0.05,
+            "u0_hi_1sig": 0.08,
+            "chi2_min": 864.268700274096,
+            "delta_chi2_vs_newton": 3411.6785129938917,
+            "at_grid_edge": true
+          },
+          "normalised": {
+            "chi2_newton": 290.8761464868649,
+            "best_u0": 0.35,
+            "u0_lo_1sig": 0.35,
+            "u0_hi_1sig": 0.35,
+            "chi2_min": 21.113781668120126,
+            "delta_chi2_vs_newton": 269.7623648187448,
+            "at_grid_edge": false
+          }
+        }
+      ]
+    }
+  }
+}

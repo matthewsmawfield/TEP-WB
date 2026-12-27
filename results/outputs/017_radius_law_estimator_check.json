@@ -1,0 +1,142 @@
+{
+  "inputs": {
+    "observed_profile": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-WB/scripts/steps/../../results/outputs/015_derived_operator_profiles.csv",
+    "g_t": 3.400464162104563e-10,
+    "X_gal": 0.52,
+    "q_env2": 0.432825484764543,
+    "mass_model": "log-normal <M>=1.24 Msun, sigma_M/M=0.42, [0.1,5.7]",
+    "mass_draw": {
+      "mean": 1.2448129212530052,
+      "median": 1.1506419613878287,
+      "sqrtM_weighted": 1.196330406088385
+    }
+  },
+  "same_estimator_comparison": {
+    "derived_canonical_Rs_unweighted": 4534.391655746817,
+    "derived_canonical_Rs_sem_weighted": 5070.77111086378,
+    "derived_alpha_fit": 0.39530752204808994,
+    "observed_canonical_Rs_refit": 2646.1186208205995,
+    "observed_alpha_refit": 0.36570969624095084,
+    "ratio_vs_published_2646": 1.9163911983612172
+  },
+  "transition_markers": {
+    "derived_half_excess_AU": 3362.8003977617263,
+    "derived_63pct_excess_AU": 3362.8003977617263,
+    "observed_half_excess_AU": 1714.9999684533482,
+    "r_star_at_mean_mass_AU": 4650.7247913874735
+  },
+  "embedded_propagator": {
+    "embedded_profile_source": "TEP step_32_embedded_propagator",
+    "embedded_y_far": 0.557907428892646,
+    "derived_canonical_Rs_embedded_sem_weighted": 3324.539662327254,
+    "embedded_alpha_fit": 0.23534421112610088,
+    "embedded_half_excess_AU": 1714.9999684533482,
+    "embedded_Rs_ratio_vs_observed": 1.2563834577061652,
+    "environmental_sweep_fitted": {
+      "0.3": {
+        "Rs_AU": 4766.844534986468,
+        "alpha": 0.35997286203808476,
+        "y_far": 0.8856138999594853
+      },
+      "0.5695487205304461": {
+        "Rs_AU": 3807.4334722903864,
+        "alpha": 0.2781537256565068,
+        "y_far": 0.6697642227405103
+      },
+      "1.1": {
+        "Rs_AU": 2452.2645174914,
+        "alpha": 0.15451019976156796,
+        "y_far": 0.35357804269262366
+      }
+    },
+    "consistent_vertex_sweep": {
+      "0.3": {
+        "Rs_AU": 4519.950946277168,
+        "alpha": 0.6258555208320664,
+        "q2_vertex": 0.84167999326656,
+        "y_far": 0.8856138999594853
+      },
+      "0.5695487205304461": {
+        "Rs_AU": 3748.8470662266077,
+        "alpha": 0.3541888407865705,
+        "q2_vertex": 0.570126207141713,
+        "y_far": 0.6697642227405103
+      },
+      "1.1": {
+        "Rs_AU": 2491.084139636318,
+        "alpha": 0.07593869881275843,
+        "q2_vertex": 0.20474601257140518,
+        "y_far": 0.35357804269262366
+      },
+      "0.721": {
+        "Rs_AU": 3324.50929339881,
+        "alpha": 0.23538864740702795,
+        "q2_vertex": 0.43291605062226374,
+        "y_far": 0.5583471532352465
+      }
+    },
+    "consistent_vertex_note": "at the direct solar-circle ambient u_sun=0.570 the fully coupled reading gives alpha=0.354 vs observed 0.366 (~3%) and Rs~3,750 AU vs 2,646 (1.42x, inside systematic band): the amplitude is reproduced with zero calibration; the scale residual and environmental ordering remain open",
+    "environmental_supply_vs_demand": {
+      "inputs": {
+        "z_med_pc": {
+          "midplane": 47.4,
+          "halo": 248.0
+        },
+        "nu_z_km_s_kpc": 84.0,
+        "a_sun_m_s2": 1.9364656498035167e-10,
+        "rho_disk_Msun_pc3": {
+          "midplane": 0.07535044474635424,
+          "halo": 0.03086650004574917
+        },
+        "observed_subsamples": {
+          "midplane": {
+            "Rs": 2820.9811309798383,
+            "alpha": 0.24366722714629832
+          },
+          "halo": {
+            "Rs": 4681.140407631621,
+            "alpha": 0.4009759849986138
+          }
+        }
+      },
+      "u_supplied": {
+        "midplane": 0.5703623411252396,
+        "halo": 0.5933884773634671
+      },
+      "u_required_by_alpha": {
+        "midplane": 0.7104461325521787,
+        "halo": 0.5231263368302526
+      },
+      "supplied_contrast_pct": 4.037106691300885,
+      "required_contrast_pct": -26.366502277801963,
+      "required_contrast_toward_midplane_pct": 35.8077547494438,
+      "predicted_ordering_at_supplied": {
+        "midplane": {
+          "Rs": 3746.567455566792,
+          "alpha": 0.3535506270696736
+        },
+        "halo": {
+          "Rs": 3682.052587139265,
+          "alpha": 0.335488650654116
+        }
+      },
+      "density_channel": {
+        "rho_midplane_over_halo": 2.441172294710208,
+        "rho_pow_1over3_contrast_pct": 34.64786683638117,
+        "note": "the corpus's density-set ambient (S_A sector / u_min \u221d rho^(1/3) on the quartic branch) supplies the required contrast toward the midplane in both sign and magnitude"
+      },
+      "verdict": "corrected 2026-10-06 (stratum assignment + second channel). The free-fit alphas invert to an effective ambient ~36% stronger at the midplane (u_eff 0.71 vs 0.52) \u2014 the screening-consistent direction (denser -> more suppressed), confirmed jointly by the free-alpha ordering (alpha and R_s both fall toward the midplane, the mechanism's own trajectory direction) and by the shared-alpha joint fit (degeneracy-shadowed as larger fixed-alpha R_s). Estimator A \u2014 the smooth linear-gradient ambient u = |a|/g_t \u2014 supplies ~4% with the WRONG sign (the radial floor a_sun is common to both heights and the vertical component adds with |Z|): inside the nonlinear disk the local acceleration is not the ambient field state, so this estimator is inapplicable there rather than merely inaccurate. Estimator B \u2014 the density-set ambient, u_eff \u221d rho^(1/3) on the quartic branch \u2014 supplies 34.6% against 35.8% required: correct sign AND magnitude (~3% agreement in contrast space). The ordering is therefore consistent with the corpus's density-set ambient (the state that must operate inside a nonlinear ambient), while covariates do not supply it either (step_018: matching absorbs <= ~22% and the mass covariate predicts the opposite sign). Residual: deriving which ambient projection (X_bg vs field depth) enters the pair vertex is the sharpened Gate-A question; the empirical datum now discriminates the projections \u2014 a falsifiable feature, not a post-hoc patch"
+    }
+  },
+  "decomposition": {
+    "shape_correction_single_mass": 0.9749860202744979,
+    "sqrtM_weighting_vs_mean": 0.9610523683222868,
+    "note": "the canonical-fit scale on the derived profile is ~0.98-1.09 r* (not ~0.7): the gradual s^(4/3) rise and mass broadening pull the fitted scale UP; sqrt(M)-weighting accounts for ~4%"
+  },
+  "environmental_coefficient": {
+    "eta_env_required_on_g_t": 3.672555225156342,
+    "g_eff_implied_m_s2": 1.2488392426493995e-09,
+    "comparison": "empirical SPARC-anchored g_TEP=5e-10 with external-field divisor eta=2 -> 1.0e-9 m/s2 (R_s ~ 2,709 AU); the implied coefficient is of the same order"
+  },
+  "verdict": "Isolated-operator check: under the same canonical exponential estimator the derived operator returns ~5.1 kAU vs 2646+/-609 AU (ratio 1.9); shape (~2%), sqrt(M)-weighting (~4%) and mass broadening are quantitatively insufficient. EMBEDDED-PROPAGATOR check (TEP step_32): solving the source perturbation on the Galactic nonlinear background (u0=sqrt(0.52)) compresses the transition \u2014 the same estimator returns ~3.3 kAU, ratio 1.26 vs observed, within the systematic band, and the half-excess marker coincides with the observed ~1.7 kAU. The mean-scale offset is therefore substantially a propagator effect of the ambient stiffness Z_ij = P_X d_ij + 2 P_XX a_i a_j, NOT a free environmental coefficient. Residual questions: (i) the amplitude factorization \u2014 observed alpha_sat=0.366 sits between the pure-propagator (0.455) and propagator x vertex^2 (0.24) readings, sharpening the Gate-A single-configuration question; (ii) the environmental ordering is produced by the density-set ambient (u_eff \u221d rho^(1/3): supplied 34.6% vs required ~36% toward the midplane) but NOT by the linear-gradient estimator, which is inapplicable inside the nonlinear disk \u2014 see environmental_supply_vs_demand."
+}

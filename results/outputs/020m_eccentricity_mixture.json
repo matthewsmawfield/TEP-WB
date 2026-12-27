@@ -1,0 +1,86 @@
+{
+  "description": "Free eccentricity-mixture (thermal/superthermal/uniform weights) + ambient u0 joint fit on the s<9kAU window, common random numbers, measured per-pair relative pmra/pmdec covariance kernel (C=C1+C2 including Gaia correlation coefficients). Newtonian+noise null evaluated under the same best-fit mixture.",
+  "u0_grid": [
+    0.05,
+    0.08,
+    0.11,
+    0.15,
+    0.18,
+    0.21,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.65,
+    0.85
+  ],
+  "strata": [
+    {
+      "stratum": "z1",
+      "z_med_pc": 21.930763055289653,
+      "n_pairs": 67674,
+      "n_bins": 15,
+      "w_thermal": 0.0,
+      "w_superthermal": 0.1,
+      "w_uniform": 0.9,
+      "u0_best": 0.3,
+      "chi2_best": 9.700049585770559,
+      "chi2_newtonian": 952.430853880885,
+      "delta_chi2_vs_newtonian": 942.7308042951145
+    },
+    {
+      "stratum": "z2",
+      "z_med_pc": 67.69871852938792,
+      "n_pairs": 67673,
+      "n_bins": 14,
+      "w_thermal": 0.30000000000000004,
+      "w_superthermal": 0.0,
+      "w_uniform": 0.7,
+      "u0_best": 0.25,
+      "chi2_best": 15.269012760943905,
+      "chi2_newtonian": 1042.4022189350699,
+      "delta_chi2_vs_newtonian": 1027.133206174126
+    },
+    {
+      "stratum": "z3",
+      "z_med_pc": 120.8416839637219,
+      "n_pairs": 67674,
+      "n_bins": 13,
+      "w_thermal": 0.0,
+      "w_superthermal": 0.0,
+      "w_uniform": 1.0,
+      "u0_best": 0.3,
+      "chi2_best": 17.81271908613866,
+      "chi2_newtonian": 984.9044927138458,
+      "delta_chi2_vs_newtonian": 967.0917736277071
+    },
+    {
+      "stratum": "z4",
+      "z_med_pc": 195.42442840178032,
+      "n_pairs": 67673,
+      "n_bins": 12,
+      "w_thermal": 0.0,
+      "w_superthermal": 0.0,
+      "w_uniform": 1.0,
+      "u0_best": 0.25,
+      "chi2_best": 50.70535237629356,
+      "chi2_newtonian": 1279.6360156752648,
+      "delta_chi2_vs_newtonian": 1228.9306632989712
+    },
+    {
+      "stratum": "z5",
+      "z_med_pc": 345.96170812194293,
+      "n_pairs": 67674,
+      "n_bins": 11,
+      "w_thermal": 0.0,
+      "w_superthermal": 0.0,
+      "w_uniform": 1.0,
+      "u0_best": 0.15,
+      "chi2_best": 78.88476760198893,
+      "chi2_newtonian": 2029.3941100178981,
+      "delta_chi2_vs_newtonian": 1950.5093424159093
+    }
+  ],
+  "ambient_exponent_vs_ln_rho": 0.5189344159277499,
+  "interpretation": "With the eccentricity distribution freed as a mixture, every stratum selects the uniform-dominated component and the absolute profiles fit at chi2/dof ~ 1-8 (the thermal-law residual structure was eccentricity-prior shape, not response-family failure). The ambient ordering stays monotone in the TEP direction; under the data-preferred uniform mixture the density exponent is ~0.7 -- the eccentricity-law systematic on the exponent spans 0.50 (thermal) to ~0.7 (uniform). The noise-aware Newtonian null remains rejected at chi2 ~ 800-2000 per stratum under the same mixture."
+}

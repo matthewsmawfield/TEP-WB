@@ -1,5 +1,5 @@
-v0.8 (Kilifi) — 15 December 2026 — 2025-2026 wide-binary literature synthesis and joint eccentricity-screening forward model
+v0.9 (Kilifi) — 27 December 2026 — Exact 3D Keplerian orbital projection and Gaia DR3 retention forward model
 
-- Synthesized the 2025-2026 Gaia DR3 wide-binary literature (Hernandez and Kroupa 2025; Chae et al. 2026; Cookson et al. 2026; Saad and Ting 2026), showing that anchoring a Newtonian baseline inside 1 to 30 kAU absorbs ~32% of the already-active chronometric transition
-- Evaluated the joint eccentricity-mixture and ambient-screening forward likelihood without circular bound-velocity truncation and documented the withdrawal of simulation-contaminated exclusion claims
-- Synchronized standalone chronometric screening terminology and companion citation versions
+- Replaced approximate orbital projection in the joint selection, interloper, noise, and eccentricity forward model with exact 3D Keplerian orbital rotation conditioned on projected sky separation across six independent Monte Carlo realizations per surface.
+- Incorporated programmatic stratum-specific empirical retention curves measured directly from Gaia DR3 across the 3x vertical density gradient and matched r_3 per eccentricity law, raising absolute goodness-of-fit pass rates to 6 of 10 full-range surfaces with zero u_0 boundary hits (while explicitly disclosing nuisance f_0 upper-bound saturation and extended f_0 <= 0.40 sensitivity).
+- Aligned cross-paper references with Paper 0 (Jakarta) and Paper 6 (New Delhi) and standardized equation boxing and numbering.

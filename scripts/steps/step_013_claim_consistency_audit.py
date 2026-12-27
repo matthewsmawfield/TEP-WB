@@ -238,10 +238,10 @@ def run_claim_consistency_audit():
     add_check(
         rows,
         "joint_forward_model_manuscript_honesty",
-        "4 of the 10" in manuscript_source
+        "6 of the 10" in manuscript_source
         and "$f_0$" in manuscript_source
         and "not independently identifiable" in manuscript_source,
-        "manuscript should report the 4/10 absolute-GOF result and f0 identifiability limit",
+        "manuscript should report the 6/10 absolute-GOF result and f0 identifiability limit",
         severity="warning",
     )
 

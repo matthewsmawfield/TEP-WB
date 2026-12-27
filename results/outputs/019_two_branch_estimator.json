@@ -1,0 +1,479 @@
+{
+  "inputs": {
+    "profile_source": "TEP step_56_embedded_two_branch",
+    "k_two_branch": 16.029941793234737,
+    "estimator": "identical to step_017 (same data, mass draw, normalisation, canonical fit)",
+    "observed_refit_Rs": 2646.1186208205995,
+    "observed_refit_alpha": 0.36570969624095084
+  },
+  "sectors": {
+    "two_branch": {
+      "0.12": {
+        "u0": 0.12,
+        "y_far": 0.5663003959271866,
+        "half_excess_r_over_rstar": 0.9798319327731093,
+        "ambient_PX": 1.3745906142904427,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 7231.832798236825,
+          "alpha": 0.518055665975771,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.7329964504743667,
+          "Rs_sigma_from_observed": 7.529908337300862,
+          "alpha_sigma_from_observed": 12.69549747790168
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 7780.857681107178,
+          "alpha": 0.25297147686048965,
+          "half_excess_AU": 4708.901184883845,
+          "Rs_ratio_vs_observed": 2.940479546111286,
+          "Rs_sigma_from_observed": 8.431427028385185,
+          "alpha_sigma_from_observed": 9.394851615038432
+        },
+        "consistent_vertex": {
+          "q2": 0.5292407199561545,
+          "Rs_AU": 7668.800350925479,
+          "alpha": 0.30223023411560074,
+          "half_excess_AU": 4708.901184883845,
+          "Rs_ratio_vs_observed": 2.898131735510509,
+          "Rs_sigma_from_observed": 8.247424844178784,
+          "alpha_sigma_from_observed": 5.289955177112509
+        }
+      },
+      "0.15": {
+        "u0": 0.15,
+        "y_far": 0.4557144830166964,
+        "half_excess_r_over_rstar": 0.784873949579832,
+        "ambient_PX": 1.7227382653630534,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 5843.6056839659905,
+          "alpha": 0.42314472222297606,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.208368754894973,
+          "Rs_sigma_from_observed": 5.25038926624859,
+          "alpha_sigma_from_observed": 4.786252165168768
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 6185.374022476439,
+          "alpha": 0.2025066292099492,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.3375271137913933,
+          "Rs_sigma_from_observed": 5.811585224393824,
+          "alpha_sigma_from_observed": 13.600255585916804
+        },
+        "consistent_vertex": {
+          "q2": 0.3369468489497951,
+          "Rs_AU": 6258.140817946093,
+          "alpha": 0.1608056053655735,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.365026559544543,
+          "Rs_sigma_from_observed": 5.931070931240548,
+          "alpha_sigma_from_observed": 17.075340906281443
+        }
+      },
+      "0.3": {
+        "u0": 0.3,
+        "y_far": 0.2265900615339377,
+        "half_excess_r_over_rstar": 0.4436974789915966,
+        "ambient_PX": 3.490476520726107,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 3137.7741644276007,
+          "alpha": 0.22225439018134852,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.1858025334686364,
+          "Rs_sigma_from_observed": 0.8073161635582942,
+          "alpha_sigma_from_observed": 11.954608838300194
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 3220.9368903113186,
+          "alpha": 0.10185496351768651,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.2172307261540904,
+          "Rs_sigma_from_observed": 0.9438723636957621,
+          "alpha_sigma_from_observed": 21.98789439360536
+        },
+        "consistent_vertex": {
+          "q2": 0.08207871677066866,
+          "Rs_AU": 3283.368598015954,
+          "alpha": 0.020106873965110388,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.2408244181425752,
+          "Rs_sigma_from_observed": 1.0463874830793998,
+          "alpha_sigma_from_observed": 28.800235189653367
+        }
+      },
+      "0.57": {
+        "u0": 0.57,
+        "y_far": 0.1161973866493735,
+        "half_excess_r_over_rstar": 0.29747899159663865,
+        "ambient_PX": 6.785805380379603,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 1950.0601966786987,
+          "alpha": 0.1183032515476447,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.7369511636156194,
+          "Rs_sigma_from_observed": 1.142953077408704,
+          "alpha_sigma_from_observed": 20.617203724442177
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 1974.1184272726264,
+          "alpha": 0.05291560543048456,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.7460430578355643,
+          "Rs_sigma_from_observed": 1.1034485936748328,
+          "alpha_sigma_from_observed": 26.066174234205523
+        },
+        "consistent_vertex": {
+          "q2": 0.021716868444430333,
+          "Rs_AU": 1993.667308827366,
+          "alpha": 0.002724122454492656,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.7534308149077236,
+          "Rs_sigma_from_observed": 1.0713486239626167,
+          "alpha_sigma_from_observed": 30.248797815538182
+        }
+      },
+      "0.721": {
+        "u0": 0.721,
+        "y_far": 0.09051143307236298,
+        "half_excess_r_over_rstar": 0.24873949579831933,
+        "ambient_PX": 8.692319557445076,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 1732.3043556677492,
+          "alpha": 0.09304289018547154,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.6546586166006937,
+          "Rs_sigma_from_observed": 1.5005160347337445,
+          "alpha_sigma_from_observed": 22.722233837956612
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 1748.6528254027312,
+          "alpha": 0.04135396115264833,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.6608368996173153,
+          "Rs_sigma_from_observed": 1.4736712568437904,
+          "alpha_sigma_from_observed": 27.029644590691877
+        },
+        "consistent_vertex": {
+          "q2": 0.013235142816634233,
+          "Rs_AU": 1761.9041366202641,
+          "alpha": 0.0012911825715129254,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.6658447292411526,
+          "Rs_sigma_from_observed": 1.4519121251237035,
+          "alpha_sigma_from_observed": 30.368209472453156
+        }
+      },
+      "1.1": {
+        "u0": 1.1,
+        "y_far": 0.057208892845691195,
+        "half_excess_r_over_rstar": 0.24873949579831933,
+        "ambient_PX": 13.678413882662396,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 1571.9160017099332,
+          "alpha": 0.05976524996131871,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.594045931781569,
+          "Rs_sigma_from_observed": 1.7638795059288446,
+          "alpha_sigma_from_observed": 25.49537052330268
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 1581.3566025152038,
+          "alpha": 0.02632624188767354,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.5976136481836186,
+          "Rs_sigma_from_observed": 1.7483776983668238,
+          "alpha_sigma_from_observed": 28.281954529439776
+        },
+        "consistent_vertex": {
+          "q2": 0.005344763820679293,
+          "Rs_AU": 1588.8242528316484,
+          "alpha": 0.0003295937860151827,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.6004357629057956,
+          "Rs_sigma_from_observed": 1.7361155467798868,
+          "alpha_sigma_from_observed": 30.44834187124464
+        }
+      }
+    },
+    "exp_interp": {
+      "0.12": {
+        "u0": 0.12,
+        "y_far": 1.1576150039070106,
+        "half_excess_r_over_rstar": 0.8336134453781512,
+        "ambient_PX": 0.7577881490297736,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 5580.515173135772,
+          "alpha": 0.8754557922685774,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.1089436918006244,
+          "Rs_sigma_from_observed": 4.818385143374667,
+          "alpha_sigma_from_observed": 42.47884133563554
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 6122.9491054651035,
+          "alpha": 0.4513247236497269,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.313935988087446,
+          "Rs_sigma_from_observed": 5.709081255573898,
+          "alpha_sigma_from_observed": 7.134585617398006
+        },
+        "consistent_vertex": {
+          "q2": 1.7414234236083963,
+          "Rs_AU": 5185.5601406427695,
+          "alpha": 1.3034210741826167,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 1.9596854426105255,
+          "Rs_sigma_from_observed": 4.1698547123516745,
+          "alpha_sigma_from_observed": 78.14261482847215
+        }
+      },
+      "0.15": {
+        "u0": 0.15,
+        "y_far": 1.0687955385761436,
+        "half_excess_r_over_rstar": 0.7361344537815127,
+        "ambient_PX": 0.8398600060919527,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 5228.02278884315,
+          "alpha": 0.8319585009206738,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 1.9757325872344547,
+          "Rs_sigma_from_observed": 4.23957991465115,
+          "alpha_sigma_from_observed": 38.85406705664358
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 5688.521471757232,
+          "alpha": 0.4254787504116724,
+          "half_excess_AU": 3362.8003977617263,
+          "Rs_ratio_vs_observed": 2.1497605689321437,
+          "Rs_sigma_from_observed": 4.995735387416473,
+          "alpha_sigma_from_observed": 4.980754514226795
+        },
+        "consistent_vertex": {
+          "q2": 1.41770606883969,
+          "Rs_AU": 5012.916627341065,
+          "alpha": 1.076338915289196,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.8944413859218778,
+          "Rs_sigma_from_observed": 3.8863678267987933,
+          "alpha_sigma_from_observed": 59.21910158735376
+        }
+      },
+      "0.3": {
+        "u0": 0.3,
+        "y_far": 0.8853450498746677,
+        "half_excess_r_over_rstar": 0.6386554621848739,
+        "ambient_PX": 1.0566426389724686,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 4451.782567972997,
+          "alpha": 0.718791546172637,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.6823820870858899,
+          "Rs_sigma_from_observed": 2.9649654304637063,
+          "alpha_sigma_from_observed": 29.423487494307174
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 4771.145760627304,
+          "alpha": 0.36091875710210874,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.8030732723341416,
+          "Rs_sigma_from_observed": 3.4893713297318634,
+          "alpha_sigma_from_observed": 0.39924492823684155
+        },
+        "consistent_vertex": {
+          "q2": 0.8956611488353164,
+          "Rs_AU": 4498.855979338986,
+          "alpha": 0.65920607509922,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.7001716944737064,
+          "Rs_sigma_from_observed": 3.0422616724439844,
+          "alpha_sigma_from_observed": 24.45803157152243
+        }
+      },
+      "0.57": {
+        "u0": 0.57,
+        "y_far": 0.6688922873895203,
+        "half_excess_r_over_rstar": 0.492436974789916,
+        "ambient_PX": 1.3233366303681575,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 3599.5127267531525,
+          "alpha": 0.5667712804983758,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.3602990804837358,
+          "Rs_sigma_from_observed": 1.5655075631076403,
+          "alpha_sigma_from_observed": 16.755132021452077
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 3802.797434630753,
+          "alpha": 0.27786154123145757,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.4371228125258613,
+          "Rs_sigma_from_observed": 1.8993083970610072,
+          "alpha_sigma_from_observed": 7.32067958412444
+        },
+        "consistent_vertex": {
+          "q2": 0.5710305346680767,
+          "Rs_AU": 3744.0160619138414,
+          "alpha": 0.3543127523944873,
+          "half_excess_AU": 2401.500067890121,
+          "Rs_ratio_vs_observed": 1.414908625960528,
+          "Rs_sigma_from_observed": 1.8027872595948142,
+          "alpha_sigma_from_observed": 0.9497453205386298
+        }
+      },
+      "0.721": {
+        "u0": 0.721,
+        "y_far": 0.558325698646198,
+        "half_excess_r_over_rstar": 0.4436974789915966,
+        "ambient_PX": 1.5195586925885372,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 3170.939722614477,
+          "alpha": 0.4866126607901356,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.198336196141926,
+          "Rs_sigma_from_observed": 0.8617752082001272,
+          "alpha_sigma_from_observed": 10.075247045765396
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 3324.2932257183033,
+          "alpha": 0.23534059427921533,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.2562903263525624,
+          "Rs_sigma_from_observed": 1.1135872001604332,
+          "alpha_sigma_from_observed": 10.864091830144625
+        },
+        "consistent_vertex": {
+          "q2": 0.4330769220160048,
+          "Rs_AU": 3324.208901143957,
+          "alpha": 0.23546395792255775,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 1.256258459083392,
+          "Rs_sigma_from_observed": 1.1134487361631487,
+          "alpha_sigma_from_observed": 10.853811526532757
+        }
+      },
+      "1.1": {
+        "u0": 1.1,
+        "y_far": 0.35357710323773867,
+        "half_excess_r_over_rstar": 0.346218487394958,
+        "ambient_PX": 2.209996163757548,
+        "pure_propagator": {
+          "q2": 1.0,
+          "Rs_AU": 2375.6152190000453,
+          "alpha": 0.32900108502301945,
+          "half_excess_AU": 1224.7448713915892,
+          "Rs_ratio_vs_observed": 0.897773516390332,
+          "Rs_sigma_from_observed": 0.4441763576692188,
+          "alpha_sigma_from_observed": 3.0590509348276163
+        },
+        "fixed_vertex_0433": {
+          "q2": 0.432825484764543,
+          "Rs_AU": 2452.261636105654,
+          "alpha": 0.1545098693449139,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 0.9267391177441517,
+          "Rs_sigma_from_observed": 0.3183201719457235,
+          "alpha_sigma_from_observed": 17.599985574669745
+        },
+        "consistent_vertex": {
+          "q2": 0.20474672339257305,
+          "Rs_AU": 2491.081352842725,
+          "alpha": 0.07593878860150492,
+          "half_excess_AU": 1714.9999684533482,
+          "Rs_ratio_vs_observed": 0.9414095548257035,
+          "Rs_sigma_from_observed": 0.25457679470915323,
+          "alpha_sigma_from_observed": 24.14757563662049
+        }
+      }
+    }
+  },
+  "verdict": {
+    "observed": {
+      "alpha": 0.36570969624095084,
+      "Rs_AU": 2646.1186208205995,
+      "Rs_err": 609.0
+    },
+    "best_match_per_reading_per_sector": {
+      "two_branch/pure_propagator": {
+        "u0_at_observed_alpha": 0.15,
+        "alpha": 0.42314472222297606,
+        "Rs_AU": 5843.6056839659905,
+        "Rs_sigma": 5.25038926624859
+      },
+      "two_branch/fixed_vertex_0433": {
+        "u0_at_observed_alpha": 0.12,
+        "alpha": 0.25297147686048965,
+        "Rs_AU": 7780.857681107178,
+        "Rs_sigma": 8.431427028385185
+      },
+      "two_branch/consistent_vertex": {
+        "u0_at_observed_alpha": 0.12,
+        "alpha": 0.30223023411560074,
+        "Rs_AU": 7668.800350925479,
+        "Rs_sigma": 8.247424844178784
+      },
+      "exp_interp/pure_propagator": {
+        "u0_at_observed_alpha": 1.1,
+        "alpha": 0.32900108502301945,
+        "Rs_AU": 2375.6152190000453,
+        "Rs_sigma": 0.4441763576692188
+      },
+      "exp_interp/fixed_vertex_0433": {
+        "u0_at_observed_alpha": 0.3,
+        "alpha": 0.36091875710210874,
+        "Rs_AU": 4771.145760627304,
+        "Rs_sigma": 3.4893713297318634
+      },
+      "exp_interp/consistent_vertex": {
+        "u0_at_observed_alpha": 0.57,
+        "alpha": 0.3543127523944873,
+        "Rs_AU": 3744.0160619138414,
+        "Rs_sigma": 1.8027872595948142
+      }
+    },
+    "heterogeneous_ambient_mixtures": {
+      "70% 0.15 + 30% 0.57": {
+        "alpha": 0.3306034906735898,
+        "Rs_AU": 5076.779102535601,
+        "Rs_sigma": 3.99123231808703
+      },
+      "50/50 0.15+0.57": {
+        "alpha": 0.26759819428049647,
+        "Rs_AU": 4386.7993594691625,
+        "Rs_sigma": 2.8582606545953415
+      },
+      "uniform spread 0.12-0.72": {
+        "alpha": 0.3103946022680066,
+        "Rs_AU": 4971.838278549592,
+        "Rs_sigma": 3.8189156941362774
+      },
+      "90% shear u0=0.57": {
+        "alpha": 0.14495579515493898,
+        "Rs_AU": 2470.0272780981118,
+        "Rs_sigma": 0.2891483460139372
+      }
+    },
+    "interpretation": "JOINT CLOSURE FAILS at every ambient: the two observables pull u0 in opposite directions.  alpha=0.366 requires u0 ~= 0.18 g_t (pure-propagator) where the fitted scale is R_s ~= 5,200 AU (~4 sigma high); R_s = 2,646 requires u0 ~= 0.37 where alpha ~= 0.17 (~16 sigma low).  The small-X branch produces a slow algebraic far-field tail that stretches the canonical exponential fit through the mass convolution.  The consistent-vertex reading cannot reach alpha = 0.366 at any ambient (max ~0.30), and is ill-defined as u0 -> 0 on the small-X branch (vertex 1/P_X^2 diverges).  Incumbent comparison: baseline consistent-vertex at u_sun=0.570 gave (0.354, 3,749) \u2014 alpha within 1 sigma, R_s 1.8 sigma \u2014 so under the corpus's own estimator the two-branch sector is WORSE jointly despite fixing the RAR shape.  Verdict: CONDITIONAL-FAIL for joint (alpha, R_s) closure; the surviving escape is a derived anisotropic/density-set ambient model (Gate-A), not a free u0.  exp_interp sector: ambient stiffness is baseline-identical at Galactic u0 (e^{-k sqrt xi} kills the sqrt term), so it inherits the baseline's estimator behaviour rather than rescuing the joint closure.  Heterogeneous ambient mixtures interpolate ALONG the failing trade-off curve (verified: convex combination of profiles cannot reach the observed joint point) -- the failure is in the profile-shape family, not the ambient's uniformity."
+  }
+}

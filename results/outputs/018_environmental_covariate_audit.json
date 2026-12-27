@@ -1,0 +1,179 @@
+{
+  "step": "step_018_environmental_covariate_audit",
+  "issue": "13-2 residual (environmental-ordering covariate test)",
+  "n_disk": 145244,
+  "n_halo": 140644,
+  "covariates": {
+    "mass_total": {
+      "disk_median": 1.1064958388744892,
+      "halo_median": 1.293584170276863,
+      "disk_p16": 0.645236486954393,
+      "disk_p84": 1.7157556373765748,
+      "halo_p16": 0.8625793332774232,
+      "halo_p84": 1.7274384116717374
+    },
+    "R_gc": {
+      "disk_median": 8.119705784576785,
+      "halo_median": 8.1118079743605,
+      "disk_p16": 7.8909765089901365,
+      "disk_p84": 8.347640886837354,
+      "halo_p16": 7.815072257627226,
+      "halo_p84": 8.401199127358032
+    },
+    "dist_pc": {
+      "disk_median": 285.510553679296,
+      "halo_median": 479.5840271602648,
+      "disk_p16": 143.34986006314426,
+      "disk_p84": 580.1097490378371,
+      "halo_p16": 289.61334418529344,
+      "halo_p84": 764.2725000764816
+    },
+    "feh": {
+      "disk_median": -0.13007810093165745,
+      "halo_median": -0.22633341338150442,
+      "disk_p16": -0.47733823724498636,
+      "disk_p84": 0.35994850112744536,
+      "halo_p16": -0.4977279877344225,
+      "halo_p84": 0.12383472415561578
+    },
+    "sep_AU": {
+      "disk_median": 1595.482275357789,
+      "halo_median": 2381.393191857812,
+      "disk_p16": 502.16474618817205,
+      "disk_p84": 5553.195300404034,
+      "halo_p16": 900.5357950868776,
+      "halo_p84": 7567.085197419217
+    }
+  },
+  "unmatched": {
+    "rs_disk_fixed": 7130.86087191028,
+    "rs_halo_fixed": 4662.477028288881,
+    "delta_rs_fixed": 2468.383843621399,
+    "rs_disk_free": 2820.9811309798383,
+    "alpha_disk_free": 0.24366722714629832,
+    "rs_halo_free": 4681.140407631621,
+    "alpha_halo_free": 0.4009759849986138,
+    "delta_rs_free": -1860.1592766517829
+  },
+  "naive_mass_prediction": {
+    "disk_mass_median": 1.1064958388744892,
+    "halo_mass_median": 1.293584170276863,
+    "predicted_rs_ratio_n_0.635": 0.9055626126938875,
+    "predicted_rs_ratio_n_0.5": 0.9248632999903984,
+    "observed_rs_ratio_fixed": 1.5294146928005972,
+    "sign_check": "mass difference predicts disk/halo R_s ratio < 1 (halo MORE massive -> larger halo R_s), while the observed ratio is > 1: the mass covariate suppresses the observed ordering rather than producing it"
+  },
+  "matched_experiments": {
+    "mass_only": {
+      "covariates_matched": [
+        "mass_total"
+      ],
+      "disk_to_halo": {
+        "rs_matched_median": 6827.942888315436,
+        "rs_matched_p16": 6454.693608630393,
+        "rs_matched_p84": 7153.2111057858365,
+        "n_kept_median": 118082.0,
+        "delta_rs_median": 2165.4658600265543,
+        "delta_rs_p16": 1792.216580341512,
+        "delta_rs_p84": 2490.734077496955
+      },
+      "halo_to_disk": {
+        "rs_matched_median": 4660.15168477918,
+        "rs_matched_p16": 4578.429971980843,
+        "rs_matched_p84": 4759.717456760523,
+        "n_kept_median": 118093.0,
+        "delta_rs_median": 2470.7091871311004,
+        "delta_rs_p16": 2371.1434151497574,
+        "delta_rs_p84": 2552.430899929437
+      },
+      "observed_delta_rs": 2468.383843621399,
+      "ordering_survives": true
+    },
+    "sep_only": {
+      "covariates_matched": [
+        "sep_AU"
+      ],
+      "disk_to_halo": {
+        "rs_matched_median": 7369.763308748528,
+        "rs_matched_p16": 7145.107064852787,
+        "rs_matched_p84": 7619.114317208664,
+        "n_kept_median": 124785.5,
+        "delta_rs_median": 2707.2862804596466,
+        "delta_rs_p16": 2482.630036563906,
+        "delta_rs_p84": 2956.637288919783
+      },
+      "halo_to_disk": {
+        "rs_matched_median": 4655.843544031399,
+        "rs_matched_p16": 4622.9101951855,
+        "rs_matched_p84": 4685.336701969702,
+        "n_kept_median": 124831.0,
+        "delta_rs_median": 2475.0173278788816,
+        "delta_rs_p16": 2445.5241699405788,
+        "delta_rs_p84": 2507.9506767247804
+      },
+      "observed_delta_rs": 2468.383843621399,
+      "ordering_survives": true
+    },
+    "mass_and_sep": {
+      "covariates_matched": [
+        "mass_total",
+        "sep_AU"
+      ],
+      "disk_to_halo": {
+        "rs_matched_median": 6597.47106338682,
+        "rs_matched_p16": 6340.238374118391,
+        "rs_matched_p84": 7006.488435718841,
+        "n_kept_median": 116357.0,
+        "delta_rs_median": 1934.9940350979386,
+        "delta_rs_p16": 1677.76134582951,
+        "delta_rs_p84": 2344.0114074299595
+      },
+      "halo_to_disk": {
+        "rs_matched_median": 4601.520401591178,
+        "rs_matched_p16": 4531.939475040946,
+        "rs_matched_p84": 4671.7081431681245,
+        "n_kept_median": 116366.5,
+        "delta_rs_median": 2529.3404703191027,
+        "delta_rs_p16": 2459.1527287421554,
+        "delta_rs_p84": 2598.9213968693352
+      },
+      "observed_delta_rs": 2468.383843621399,
+      "ordering_survives": true
+    },
+    "mass_sep_dist_feh": {
+      "covariates_matched": [
+        "mass_total",
+        "sep_AU",
+        "dist_pc",
+        "feh"
+      ],
+      "disk_to_halo": {
+        "rs_matched_median": 6497.567834161255,
+        "rs_matched_p16": 5690.846506203911,
+        "rs_matched_p84": 6838.850133310061,
+        "n_kept_median": 79226.0,
+        "delta_rs_median": 1835.0908058723735,
+        "delta_rs_p16": 1028.3694779150305,
+        "delta_rs_p84": 2176.3731050211804
+      },
+      "halo_to_disk": {
+        "rs_matched_median": 5473.49813442159,
+        "rs_matched_p16": 5347.646767863217,
+        "rs_matched_p84": 5615.625783611153,
+        "n_kept_median": 79201.0,
+        "delta_rs_median": 1657.36273748869,
+        "delta_rs_p16": 1515.2350882991275,
+        "delta_rs_p84": 1783.2141040470635
+      },
+      "observed_delta_rs": 2468.383843621399,
+      "ordering_survives": true
+    }
+  },
+  "verdict": {
+    "observed_delta_rs_au": 2468.383843621399,
+    "delta_rs_after_mass_sep_match_au": 1934.9940350979386,
+    "fraction_explained_by_covariates": 0.21608868081915378,
+    "ordering_survives_all_matches": true,
+    "statement": "Population/selection covariates (mass, separation coverage, distance, metallicity) do not produce the environmental R_s ordering. The mass difference runs in the opposite direction (halo systems more massive yet smaller R_s); matching the covariate laws leaves a residual contrast that the ambient field gradient (~4% supplied) still under-produces. The ordering is therefore a genuine field-structure or unmodelled-covariate signal, not a mass/selection artifact."
+  }
+}

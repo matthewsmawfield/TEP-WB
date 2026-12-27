@@ -62,6 +62,18 @@ NEED_COLS = [
 R_CHANCE_VARIANTS = [0.01, 0.05, 0.20, 1.01]  # 1.01 ~ no cut
 N_STRATA = 5
 
+# Empirical selection-transfer table definitions for downstream step_020p.
+RETENTION_SEP_BINS = [
+    (2000.0, 5000.0),
+    (5000.0, 9000.0),
+    (9000.0, 15000.0),
+    (15000.0, 30000.0),
+]
+RETENTION_V_SLOW_MAX = 1.414      # bound Keplerian threshold sqrt(2)
+RETENTION_V_FAST_MAX = 1.932      # fast-tier upper ceiling
+RETENTION_V_SLOW_CENTER = 1.0     # effective slow-tier centre
+RETENTION_V_FAST_CENTER = 1.67    # effective fast-tier centre
+
 
 def build_pool():
     """Rebuild the kinematic pool with all non-R_chance cuts applied once."""
@@ -126,19 +138,87 @@ def stratum_profiles(d, m_rc, edges, bins):
     for i in range(N_STRATA):
         m = m_rc & (z >= edges[i]) & (z <= edges[i + 1])
         prof = []
+        counts = []
         for j in range(len(bins) - 1):
             mb = m & (d['sep_AU'] >= bins[j]) & (d['sep_AU'] < bins[j + 1])
+            counts.append(int(mb.sum()))
             prof.append(float(np.nanmedian(d['v_tilde'][mb])) if mb.sum() > 15 else np.nan)
         prof = np.array(prof)
-        base = np.nanmean(prof[:5])
+        base = float(np.nanmean(prof[:5])) if np.isfinite(prof[:5]).any() else np.nan
         out.append({
             'z_med_pc': float(np.nanmedian(z[m])),
             'n_pairs': int(m.sum()),
-            'baseline': float(base),
-            'profile_norm': (prof / base).tolist(),
-            'profile_raw': prof.tolist(),
+            'baseline': float(base) if np.isfinite(base) else None,
+            'bin_counts': counts,
+            'profile_norm': [float(v / base) if np.isfinite(v) and np.isfinite(base) and base != 0 else None for v in prof],
+            'profile_raw': [float(v) if np.isfinite(v) else None for v in prof],
         })
     return out
+
+
+def compute_retention_transfer_table(d):
+    """Compute global and per-|Z|-stratum R_chance<0.01 retention curves.
+
+    Uses the 50 < s < 30,000 AU baseline (R_chance < 0.01) |Z| quintile edges
+    matching step_020p, and measures the retention fraction in four separation
+    bins across slow (v_tilde <= 1.414) and fast (1.414 < v_tilde < 1.932)
+    velocity tiers directly from the unfiltered Gaia DR3 catalog pool.
+    """
+    d30 = d[d['sep_AU'] < 30000.0]
+    z_abs = np.abs(d30['Z_gc'].to_numpy(dtype=float)) * 1000.0
+    sep = d30['sep_AU'].to_numpy(dtype=float)
+    vt = d30['v_tilde'].to_numpy(dtype=float)
+    rc_ok = (d30['R_chance_align'].to_numpy(dtype=float) < 0.01)
+
+    edges_30k = np.quantile(z_abs[rc_ok], np.linspace(0.0, 1.0, N_STRATA + 1))
+    m_slow = vt <= RETENTION_V_SLOW_MAX
+    m_fast = (vt > RETENTION_V_SLOW_MAX) & (vt < RETENTION_V_FAST_MAX)
+
+    sep_nodes = [float(np.sqrt(lo * hi)) for lo, hi in RETENTION_SEP_BINS]
+    ret_slow_global = []
+    ret_fast_global = []
+    for lo, hi in RETENTION_SEP_BINS:
+        ms = (sep >= lo) & (sep < hi)
+        ret_slow_global.append(float(rc_ok[ms & m_slow].mean()))
+        ret_fast_global.append(float(rc_ok[ms & m_fast].mean()))
+
+    per_stratum = {}
+    for i in range(N_STRATA):
+        mz = (z_abs >= edges_30k[i]) & (z_abs <= edges_30k[i + 1])
+        rs, rf, ns, nf = [], [], [], []
+        for lo, hi in RETENTION_SEP_BINS:
+            ms = mz & (sep >= lo) & (sep < hi)
+            ms_s = ms & m_slow
+            ms_f = ms & m_fast
+            rs.append(float(rc_ok[ms_s].mean()))
+            rf.append(float(rc_ok[ms_f].mean()))
+            ns.append(int(ms_s.sum()))
+            nf.append(int(ms_f.sum()))
+        per_stratum[f'z{i+1}'] = {
+            'z_range_pc': [float(edges_30k[i]), float(edges_30k[i + 1])],
+            'ret_slow': rs,
+            'ret_fast': rf,
+            'n_slow_unfiltered': ns,
+            'n_fast_unfiltered': nf,
+        }
+
+    return {
+        'description': (
+            'Empirical R_chance_align < 0.01 retention transfer table derived '
+            'programmatically from data/raw/all_columns_catalog.fits.gz under '
+            'step_001 cuts (minus R_chance) on 50 < sep_AU < 30,000 AU.'
+        ),
+        'sep_bins_AU': [list(b) for b in RETENTION_SEP_BINS],
+        'sep_nodes_AU': sep_nodes,
+        'v_slow_max': float(RETENTION_V_SLOW_MAX),
+        'v_fast_range': [float(RETENTION_V_SLOW_MAX), float(RETENTION_V_FAST_MAX)],
+        'v_slow_center': float(RETENTION_V_SLOW_CENTER),
+        'v_fast_center': float(RETENTION_V_FAST_CENTER),
+        'z_edges_pc_30k': edges_30k.tolist(),
+        'ret_slow_global': ret_slow_global,
+        'ret_fast_global': ret_fast_global,
+        'per_stratum': per_stratum,
+    }
 
 
 def run():
@@ -157,6 +237,8 @@ def run():
         m_rc = d['R_chance_align'] < rc
         variants[str(rc)] = stratum_profiles(d, m_rc, edges, bins)
 
+    retention_table = compute_retention_transfer_table(d)
+
     # Fraction of the otherwise-qualified pool removed by the baseline cut,
     # per separation decade.
     frac_removed = {}
@@ -168,8 +250,8 @@ def run():
     # First bin index where baseline vs relaxed profiles differ by > 0.02
     div_idx = {}
     for i in range(N_STRATA):
-        p0 = np.array(variants['0.01'][i]['profile_norm'])
-        p1 = np.array(variants['1.01'][i]['profile_norm'])
+        p0 = np.array(variants['0.01'][i]['profile_norm'], dtype=float)
+        p1 = np.array(variants['1.01'][i]['profile_norm'], dtype=float)
         diff = np.abs(p0 - p1)
         idx = int(np.argmax(diff > 0.02)) if np.any(diff > 0.02) else -1
         div_idx[f'z{i+1}'] = {
@@ -180,21 +262,23 @@ def run():
     result = {
         'description': 'R_chance_align selection-cut audit of the widest-bin downturn',
         'n_pool': int(len(d)),
+        'profile_missing_value_policy': 'null denotes <=15 pairs or an undefined normalization; bin_counts records pair counts',
         'z_edges_pc': edges.tolist(),
         'bin_centers_AU': bc.tolist(),
         'frac_removed_by_baseline_cut_per_sep': frac_removed,
         'divergence_onset': div_idx,
+        'retention_transfer_table': retention_table,
         'variants': variants,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_PATH, 'w') as f:
-        json.dump(result, f, indent=2)
+        json.dump(result, f, indent=2, allow_nan=False)
     print_status(f"Saved {OUT_PATH}", "SUCCESS")
 
     for rc in R_CHANCE_VARIANTS:
         print_status(f"R_chance < {rc}", "INFO")
         for i, s in enumerate(variants[str(rc)]):
-            pn = np.array(s['profile_norm'])
+            pn = np.array(s['profile_norm'], dtype=float)
             outer = ' '.join(f'{x:.3f}' for x in pn[12:])
             print_status(f"  z{i+1} (~{s['z_med_pc']:.0f} pc): outer bins = {outer}", "INFO")
 

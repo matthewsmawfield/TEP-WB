@@ -1,0 +1,69 @@
+{
+  "description": "Per-pair Jacobi radius under the solar-circle tidal tensor r_J=(M_bin/3M_enc)^1/3 R_GC, M_enc=1e11 M_sun, R_GC=8.2kpc; Mamajek masses as in the pipeline pool.",
+  "M_enc_sun": 100000000000.0,
+  "R_GC_pc": 8200.0,
+  "n_pairs": 358359,
+  "m_bin_percentiles_10_50_90": [
+    0.6729608338582586,
+    1.3411553905214457,
+    2.092288731768877
+  ],
+  "r_j_AU_percentiles_10_50_90": [
+    221408.94532095952,
+    278628.1127358359,
+    323151.1993970996
+  ],
+  "window_stats": [
+    {
+      "window_AU": [
+        500,
+        2000
+      ],
+      "n_pairs": 137740,
+      "median_s_over_rj": 0.004118267147529126,
+      "frac_s_over_rj_gt_0p1": 0.0,
+      "frac_s_over_rj_gt_0p3": 0.0
+    },
+    {
+      "window_AU": [
+        2000,
+        5000
+      ],
+      "n_pairs": 94176,
+      "median_s_over_rj": 0.010669255097494078,
+      "frac_s_over_rj_gt_0p1": 0.0,
+      "frac_s_over_rj_gt_0p3": 0.0
+    },
+    {
+      "window_AU": [
+        5000,
+        9000
+      ],
+      "n_pairs": 39281,
+      "median_s_over_rj": 0.022701224246243396,
+      "frac_s_over_rj_gt_0p1": 0.0,
+      "frac_s_over_rj_gt_0p3": 0.0
+    },
+    {
+      "window_AU": [
+        9000,
+        30000
+      ],
+      "n_pairs": 41928,
+      "median_s_over_rj": 0.0498458732601703,
+      "frac_s_over_rj_gt_0p1": 0.034750047700820456,
+      "frac_s_over_rj_gt_0p3": 0.0
+    },
+    {
+      "window_AU": [
+        30000,
+        50000
+      ],
+      "n_pairs": 8548,
+      "median_s_over_rj": 0.12927133017827697,
+      "frac_s_over_rj_gt_0p1": 0.9216190921853065,
+      "frac_s_over_rj_gt_0p3": 0.0001169864295741694
+    }
+  ],
+  "interpretation": "The response window s = 5-9 kAU sits at median s/r_J ~0.02-0.03, ~40x inside the tidal radius; even the widest sampled bin contributes only a few percent of pairs beyond s/r_J = 0.1.  Differential tidal truncation cannot manufacture an ordering localized at s << r_J."
+}

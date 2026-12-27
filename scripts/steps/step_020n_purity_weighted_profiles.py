@@ -42,6 +42,7 @@ from astropy.coordinates import SkyCoord
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
+from scripts.utils.strict_json import dump_strict
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.tep_model import GLOBAL_BINS, G_AU
 from scripts.steps.step_020k_selection_downturn import build_pool, N_STRATA
@@ -278,7 +279,7 @@ def run():
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_PATH, 'w') as f:
-        json.dump(out, f, indent=2)
+        dump_strict(out, f, indent=2)
     print_status(f"Saved {OUT_PATH}", "SUCCESS")
 
 

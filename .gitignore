@@ -69,3 +69,6 @@ manuscripts/
 
 # Cleanup / hygiene rules
 .venv*/
+
+!results/
+!results/**

@@ -1,0 +1,11 @@
+{
+  "beta": 1.5,
+  "beta_err": 0.5,
+  "r_value": null,
+  "p_value": null,
+  "n_stars": 0,
+  "n_spectroscopic_available": 0,
+  "intercept": null,
+  "calibration_mode": "literature_prior",
+  "reference": "Spectroscopic-only calibration when available; otherwise conservative Covey/Ivezic color-MLR prior with explicit sensitivity tests"
+}

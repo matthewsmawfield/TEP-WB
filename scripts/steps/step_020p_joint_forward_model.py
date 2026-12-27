@@ -39,7 +39,7 @@ import pandas as pd
 from pathlib import Path
 from scipy.stats import chi2 as chi2_dist
 try:
-    from numba import njit
+    from numba import njit, prange
     HAVE_NUMBA = True
 except Exception:
     HAVE_NUMBA = False
@@ -49,8 +49,12 @@ except Exception:
             return fn
         return wrap
 
+    def prange(*args):
+        return range(*args)
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
+from scripts.utils.strict_json import dump_strict
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps"))
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from step_020l_selection_window_inversion import (
@@ -73,28 +77,79 @@ W1 = np.arange(0.0, 1.0 + 1e-12, W_STEP)
 E_COMBOS = [(float(a), float(b), float(1 - a - b))
             for a in W1 for b in W1 if a + b <= 1.0 + 1e-12]
 F0_GRID = np.array([0.0, 0.02, 0.04, 0.06, 0.08, 0.12, 0.15, 0.20, 0.25])
+F0_GRID_EXT_TAIL = np.array([0.30, 0.35, 0.40])
+F0_GRID_EXTENDED = np.concatenate([F0_GRID, F0_GRID_EXT_TAIL])
 INT_MEDIAN_TIERS = [1.5, 2.5]   # interloper v_tilde template medians
 SEED = 23
+N_MC_DRAWS = 6                  # independent MC draws averaged per fitting surface
 N_ENSEMBLE = 20
 OUT = PROJECT_ROOT / "results" / "outputs" / "020p_joint_forward_model.json"
+RETENTION_SRC = PROJECT_ROOT / "results" / "outputs" / "020k_selection_downturn.json"
 
-# --- empirical selection-transfer table (issue #40 audit, verified) ---
-SEP_NODES = np.array([3160.0, 6700.0, 11600.0, 21200.0])  # bin midpoints
-RET_SLOW = np.array([1.000, 0.996, 0.979, 0.875])  # v_tilde <= 1.414
-RET_FAST = np.array([0.980, 0.882, 0.666, 0.363])  # 1.414 < v_tilde < 1.932
-V_SLOW, V_FAST = 1.0, 1.67                         # effective tier centres
+# Velocity-tier centres used by both the NumPy and compiled transfer functions.
+V_SLOW, V_FAST = 1.0, 1.67
 
 
-def transfer(vt, s):
+def load_retention_transfer_table():
+    """Load empirically measured R_chance<0.01 retention curves from step_020k.
+
+    If the upstream artifact or its retention_transfer_table block is absent,
+    runs step_020k_selection_downturn programmatically from the raw Gaia DR3
+    catalog (data/raw/all_columns_catalog.fits.gz) so the transfer table is
+    reproducible end-to-end with zero hardcoded literals.
+    """
+    data = None
+    if RETENTION_SRC.exists():
+        try:
+            data = json.loads(RETENTION_SRC.read_text(encoding='utf-8'))
+        except Exception:
+            data = None
+    if not data or 'retention_transfer_table' not in data:
+        print_status(
+            "Generating retention transfer table from raw catalog via step_020k...",
+            "PROCESS",
+        )
+        import step_020k_selection_downturn as step_020k
+        step_020k.run()
+        data = json.loads(RETENTION_SRC.read_text(encoding='utf-8'))
+    tbl = data['retention_transfer_table']
+    centres = (float(tbl.get('v_slow_center', V_SLOW)), float(tbl.get('v_fast_center', V_FAST)))
+    if centres != (V_SLOW, V_FAST):
+        raise ValueError(f"Step 020k velocity-tier centres {centres} do not match Step 020p")
+    sep_nodes = np.asarray(tbl['sep_nodes_AU'], dtype=float)
+    ret_slow_global = np.asarray(tbl['ret_slow_global'], dtype=float)
+    ret_fast_global = np.asarray(tbl['ret_fast_global'], dtype=float)
+    stratum_ret_slow = [
+        np.asarray(tbl['per_stratum'][f'z{i+1}']['ret_slow'], dtype=float)
+        for i in range(5)
+    ]
+    stratum_ret_fast = [
+        np.asarray(tbl['per_stratum'][f'z{i+1}']['ret_fast'], dtype=float)
+        for i in range(5)
+    ]
+    return {
+        'sep_nodes': sep_nodes,
+        'ret_slow_global': ret_slow_global,
+        'ret_fast_global': ret_fast_global,
+        'stratum_ret_slow': stratum_ret_slow,
+        'stratum_ret_fast': stratum_ret_fast,
+        'source_artifact': str(RETENTION_SRC.relative_to(PROJECT_ROOT)),
+        'metadata': tbl,
+    }
+
+
+def transfer(vt, s, ret_slow, ret_fast, sep_nodes):
     """Retention probability under the hard R_chance<0.01 cut."""
     vt = np.asarray(vt, dtype=float)
     s = np.asarray(s, dtype=float)
+    rs = np.asarray(ret_slow, dtype=float)
+    rf = np.asarray(ret_fast, dtype=float)
     frac = np.clip((vt - V_SLOW) / (V_FAST - V_SLOW), 0.0, None)
-    ret_nodes = (1.0 - frac[None, :]) * RET_SLOW[:, None] \
-        + frac[None, :] * RET_FAST[:, None]
+    ret_nodes = (1.0 - frac[None, :]) * rs[:, None] \
+        + frac[None, :] * rf[:, None]
     ret_nodes = np.clip(ret_nodes, 0.0, 1.0)
     ls = np.log(np.clip(s, 1.0, None))
-    ln = np.log(SEP_NODES)
+    ln = np.log(np.asarray(sep_nodes, dtype=float))
     ret = np.empty_like(vt)
     below = ls <= ln[0]
     above = ls >= ln[-1]
@@ -111,7 +166,7 @@ def transfer(vt, s):
     return np.clip(ret, 0.0, 1.0)
 
 
-def transfer_coefficients(s):
+def transfer_coefficients(s, ret_slow, ret_fast, sep_nodes):
     """Node coefficients for exact evaluation of the separable transfer table.
 
     At each separation node the retention is affine in the velocity excess
@@ -121,9 +176,9 @@ def transfer_coefficients(s):
     """
     s = np.asarray(s, dtype=float)
     ls = np.log(np.clip(s, 1.0, None))
-    ln = np.log(SEP_NODES)
-    a_node = RET_SLOW.astype(float)
-    b_node = (RET_FAST - RET_SLOW).astype(float)
+    ln = np.log(np.asarray(sep_nodes, dtype=float))
+    a_node = np.asarray(ret_slow, dtype=float)
+    b_node = (np.asarray(ret_fast, dtype=float) - a_node).astype(float)
     a0 = np.empty_like(s, dtype=float)
     b0 = np.empty_like(s, dtype=float)
     a1 = np.empty_like(s, dtype=float)
@@ -213,7 +268,8 @@ def median_model_dispatch(bound, vi, ctx, f0, n_bins):
     else:
         fmask = ctx['u_int'] < f0 * ctx['fshape']
         vmix = np.where(fmask, vi, bound)
-    keep = ctx['u_sel'] < transfer(vmix, ctx['s'])
+    keep = ctx['u_sel'] < transfer(
+        vmix, ctx['s'], ctx['ret_slow'], ctx['ret_fast'], ctx['sep_nodes'])
     return binned_median_grouped(vmix, keep, ctx['order'], ctx['starts'],
                                  ctx['ends'], n_bins)
 
@@ -281,27 +337,117 @@ def draw_correlated_noise(zra, zdec, c11, c12, c22):
     return l11 * zra, l21 * zra + l22 * zdec
 
 
+@njit(parallel=True, cache=True)
+def eval_grid_parallel(vsel, Y0_th, Y0_su, Y0_un, u_emix, e_weights,
+                       ca, sa, nra, ndec, vc2, vi,
+                       u_int, u_sel, fshape, a0, b0, a1, b1, tt,
+                       f0_grid, order, bin_sorted, starts, ends, n_bins):
+    """Parallel Numba grid evaluation over all (u0, f0, e_combo) points.
+
+    Each pair draws its 3D separation r3 (and thus Y0(r3/r*)) from the exact
+    same eccentricity-law orbit (thermal, superthermal, or uniform) used for
+    its projected 2D velocity vsel[ie, i].
+    """
+    n_u = Y0_un.shape[0]
+    n_e = vsel.shape[0]
+    n_f = len(f0_grid)
+    n = len(vc2)
+    out = np.full((n_u, n_f, n_e, n_bins), np.nan, dtype=np.float64)
+    inv_w = 1.0 / (V_FAST - V_SLOW)
+    for task in prange(n_u * n_e):
+        iu = task // n_e
+        ie = task % n_e
+        wt = e_weights[ie, 0]
+        ws = e_weights[ie, 1]
+        buf = np.empty(n, dtype=np.float64)
+        counts = np.empty(n_bins, dtype=np.int64)
+        bound = np.empty(n, dtype=np.float64)
+        for i in range(n):
+            ue = u_emix[i]
+            if ue < wt:
+                y0_val = Y0_th[iu, i]
+            elif ue < wt + ws:
+                y0_val = Y0_su[iu, i]
+            else:
+                y0_val = Y0_un[iu, i]
+            fac = np.sqrt(1.0 + 2.0 * y0_val)
+            vx = vsel[ie, i] * fac * ca[i] + nra[i]
+            vy = vsel[ie, i] * fac * sa[i] + ndec[i]
+            bound[i] = np.sqrt(vx * vx + vy * vy) / vc2[i]
+        for jf in range(n_f):
+            f0 = f0_grid[jf]
+            for b in range(n_bins):
+                counts[b] = 0
+            for ii in range(n):
+                i = order[ii]
+                v = bound[i]
+                if f0 > 0.0 and u_int[i] < f0 * fshape[i]:
+                    v = vi[i]
+                frac = (v - V_SLOW) * inv_w
+                if frac < 0.0:
+                    frac = 0.0
+                r0 = a0[i] + b0[i] * frac
+                if r0 < 0.0:
+                    r0 = 0.0
+                elif r0 > 1.0:
+                    r0 = 1.0
+                r1 = a1[i] + b1[i] * frac
+                if r1 < 0.0:
+                    r1 = 0.0
+                elif r1 > 1.0:
+                    r1 = 1.0
+                ret = (1.0 - tt[i]) * r0 + tt[i] * r1
+                if u_sel[i] < ret:
+                    b = bin_sorted[ii]
+                    buf[starts[b] + counts[b]] = v
+                    counts[b] += 1
+            for b in range(n_bins):
+                cnt = counts[b]
+                if cnt > 0:
+                    a = starts[b]
+                    vals = np.sort(buf[a:a + cnt])
+                    if cnt % 2 == 1:
+                        out[iu, jf, ie, b] = vals[cnt // 2]
+                    else:
+                        out[iu, jf, ie, b] = 0.5 * (vals[cnt // 2 - 1] + vals[cnt // 2])
+    return out
+
+
 def make_orbital_population(seed, s, M):
-    """Draw an orbital population for fixed separations and masses."""
+    """Draw an exact 3D Keplerian orbital population conditioned on sky separation s.
+
+    Stores both the projected 2D orbital speed vt[tag] and the exact matching
+    3D separation r3[tag] = s * (rt / rho) for every eccentricity law so that
+    r3 and v_2D always originate from the identical 3D Keplerian orbit.
+    """
     n = len(s)
     rng = np.random.default_rng(seed)
-    cpsi = rng.uniform(-0.98, 0.98, n)
-    spsi = np.maximum(np.sqrt(1 - cpsi ** 2), 1e-6)
-    r3 = s / spsi
-    vc3 = np.sqrt(G * MS * M / (r3 * AU)) / 1000.0
+    vc2 = np.sqrt(G * MS * M / (s * AU)) / 1000.0
     ma = rng.uniform(0, 2 * np.pi, n)
     u_e = rng.uniform(0, 1, n)
+    omega = rng.uniform(0, 2 * np.pi, n)
+    cosi = rng.uniform(-1.0, 1.0, n)
+    cw, sw = np.cos(omega), np.sin(omega)
     e_laws = {'thermal': np.sqrt(u_e), 'uniform': u_e,
               'superthermal': u_e ** (1 / 3)}
     vt = {}
+    r3 = {}
     for tag, e in e_laws.items():
         Ev = solve_kepler(ma, e)
-        cnu = (np.cos(Ev) - e) / (1 - e * np.cos(Ev))
-        sf = np.sqrt(np.maximum(2 - (1 - e * e)
-                                / np.maximum(1 + e * cnu, 1e-6), 0))
-        ph = rng.uniform(0, 2 * np.pi, n)
-        vpf = np.sqrt(np.cos(ph) ** 2 * cpsi ** 2 + np.sin(ph) ** 2)
-        vt[tag] = vc3 * sf * vpf
+        cE, sE = np.cos(Ev), np.sin(Ev)
+        rt = 1.0 - e * cE
+        sq = np.sqrt(np.maximum(1.0 - e * e, 1e-12))
+        x = cE - e
+        y = sq * sE
+        vx = -sE / rt
+        vy = sq * cE / rt
+        X = x * cw - y * sw
+        Y = (x * sw + y * cw) * cosi
+        VX = vx * cw - vy * sw
+        VY = (vx * sw + vy * cw) * cosi
+        rho = np.maximum(np.hypot(X, Y), 1e-4)
+        r3[tag] = s * (rt / rho)
+        vt[tag] = vc2 * np.sqrt(rho * (VX * VX + VY * VY))
     ang = rng.uniform(0, 2 * np.pi, n)
     return {'r3': r3, 'vt': vt, 'ca': np.cos(ang), 'sa': np.sin(ang)}
 
@@ -470,11 +616,19 @@ def goodness_of_fit(chi2_value, n_bins, n_params):
 
 
 def physical_amplitude(ctx, u0, ie):
-    fac = np.sqrt(1.0 + 2.0 * ctx['Y0'][u0])
-    vt_clean = ctx['vsel'][ie] * fac / ctx['vc2']
-    pm_clean = binned_median_grouped(
-        vt_clean, np.ones(len(vt_clean), dtype=bool), ctx['order'],
-        ctx['starts'], ctx['ends'], ctx['n_bins'])
+    iu = int(np.argmin(np.abs(U0_GRID - u0)))
+    wt, ws, _ = E_COMBOS[ie]
+    pm_sum = np.zeros(ctx['n_bins'], dtype=np.float64)
+    for dr in ctx['mc_draws']:
+        y0_sel = np.where(
+            dr['u_emix'] < wt, dr['Y0_th'][iu],
+            np.where(dr['u_emix'] < wt + ws, dr['Y0_su'][iu], dr['Y0_un'][iu]))
+        fac = np.sqrt(1.0 + 2.0 * y0_sel)
+        vt_clean = dr['vsel'][ie] * fac / ctx['vc2']
+        pm_sum += binned_median_grouped(
+            vt_clean, np.ones(len(vt_clean), dtype=bool), ctx['order'],
+            ctx['starts'], ctx['ends'], ctx['n_bins'])
+    pm_clean = pm_sum / len(ctx['mc_draws'])
     bcc = ctx['bcc']
     inner = np.nanmean(pm_clean[:5])
     outer_bins = (bcc > 9000) & np.isfinite(pm_clean)
@@ -483,43 +637,67 @@ def physical_amplitude(ctx, u0, ie):
     return float(alpha), np.round(pm_clean, 6).tolist()
 
 
-def forward_surface(ctx, med_int):
-    """Forward-model medians for the full TEP and Newtonian parameter grids."""
-    n_u, n_f, n_e, n_bins = len(U0_GRID), len(F0_GRID), len(E_COMBOS), ctx['n_bins']
-    pred = np.full((n_u, n_f, n_e, n_bins), np.nan, dtype=np.float64)
-    predn = np.full((n_f, n_e, n_bins), np.nan, dtype=np.float64)
+def forward_surface(ctx, med_int, f0_grid=None):
+    """Forward-model medians averaged over N_MC_DRAWS independent realizations."""
+    fgrid = F0_GRID if f0_grid is None else np.asarray(f0_grid, dtype=np.float64)
+    n_u, n_f, n_e, n_bins = len(U0_GRID), len(fgrid), len(E_COMBOS), ctx['n_bins']
+    e_weights = np.asarray(E_COMBOS, dtype=np.float64)
+    pred_sum = np.zeros((n_u, n_f, n_e, n_bins), dtype=np.float64)
+    predn_sum = np.zeros((n_f, n_e, n_bins), dtype=np.float64)
+    draws = ctx['mc_draws']
+    n_draws = len(draws)
+    Y0_zero = np.zeros((1, len(ctx['vc2'])), dtype=np.float64)
 
-    # Noisy interloper velocities for this template tier.  The same per-pair
-    # measurement-noise vector is used whether the pair is bound or an
-    # interloper, because the noise belongs to the measurement rather than
-    # to the physical velocity model.
-    vmag_i = med_int * ctx['vc2'] * ctx['rayl']
-    vxi = vmag_i * ctx['ca_int'] + ctx['noise_ra']
-    vyi = vmag_i * ctx['sa_int'] + ctx['noise_dec']
-    vi = np.sqrt(vxi ** 2 + vyi ** 2) / ctx['vc2']
+    for dr in draws:
+        vmag_i = med_int * ctx['vc2'] * dr['rayl']
+        vxi = vmag_i * dr['ca_int'] + dr['noise_ra']
+        vyi = vmag_i * dr['sa_int'] + dr['noise_dec']
+        vi = np.sqrt(vxi ** 2 + vyi ** 2) / ctx['vc2']
+        if HAVE_NUMBA:
+            pred_sum += eval_grid_parallel(
+                dr['vsel'], dr['Y0_th'], dr['Y0_su'], dr['Y0_un'],
+                dr['u_emix'], e_weights, dr['ca'], dr['sa'],
+                dr['noise_ra'], dr['noise_dec'], ctx['vc2'], vi,
+                dr['u_int'], dr['u_sel'], ctx['fshape'],
+                ctx['trans_a0'], ctx['trans_b0'], ctx['trans_a1'],
+                ctx['trans_b1'], ctx['trans_t'], fgrid,
+                ctx['order'], ctx['bin_sorted'], ctx['starts'], ctx['ends'], n_bins)
+            predn_sum += eval_grid_parallel(
+                dr['vsel'], Y0_zero, Y0_zero, Y0_zero,
+                dr['u_emix'], e_weights, dr['ca'], dr['sa'],
+                dr['noise_ra'], dr['noise_dec'], ctx['vc2'], vi,
+                dr['u_int'], dr['u_sel'], ctx['fshape'],
+                ctx['trans_a0'], ctx['trans_b0'], ctx['trans_a1'],
+                ctx['trans_b1'], ctx['trans_t'], fgrid,
+                ctx['order'], ctx['bin_sorted'], ctx['starts'], ctx['ends'], n_bins)[0]
+        else:
+            sub_ctx = {**ctx, **dr}
+            for iu, u0 in enumerate(U0_GRID):
+                for ie in range(n_e):
+                    wt, ws, _ = E_COMBOS[ie]
+                    y0_sel = np.where(
+                        dr['u_emix'] < wt, dr['Y0_th'][iu],
+                        np.where(dr['u_emix'] < wt + ws, dr['Y0_su'][iu], dr['Y0_un'][iu]))
+                    fac = np.sqrt(1.0 + 2.0 * y0_sel)
+                    vx = dr['vsel'][ie] * fac * dr['ca'] + dr['noise_ra']
+                    vy = dr['vsel'][ie] * fac * dr['sa'] + dr['noise_dec']
+                    bound = np.sqrt(vx ** 2 + vy ** 2) / ctx['vc2']
+                    for jf, f0 in enumerate(fgrid):
+                        pred_sum[iu, jf, ie] += median_model_dispatch(
+                            bound, vi, sub_ctx, f0, n_bins)
+            for ie in range(n_e):
+                vx = dr['vsel'][ie] * dr['ca'] + dr['noise_ra']
+                vy = dr['vsel'][ie] * dr['sa'] + dr['noise_dec']
+                bound = np.sqrt(vx ** 2 + vy ** 2) / ctx['vc2']
+                for jf, f0 in enumerate(fgrid):
+                    predn_sum[jf, ie] += median_model_dispatch(
+                        bound, vi, sub_ctx, f0, n_bins)
 
-    for iu, u0 in enumerate(U0_GRID):
-        fac = np.sqrt(1.0 + 2.0 * ctx['Y0'][u0])
-        for ie in range(n_e):
-            vx = ctx['vsel'][ie] * fac * ctx['ca'] + ctx['noise_ra']
-            vy = ctx['vsel'][ie] * fac * ctx['sa'] + ctx['noise_dec']
-            bound = np.sqrt(vx ** 2 + vy ** 2) / ctx['vc2']
-            for jf, f0 in enumerate(F0_GRID):
-                pred[iu, jf, ie] = median_model_dispatch(
-                    bound, vi, ctx, f0, n_bins)
-
-    for ie in range(n_e):
-        vx = ctx['vsel'][ie] * ctx['ca'] + ctx['noise_ra']
-        vy = ctx['vsel'][ie] * ctx['sa'] + ctx['noise_dec']
-        bound = np.sqrt(vx ** 2 + vy ** 2) / ctx['vc2']
-        for jf, f0 in enumerate(F0_GRID):
-            predn[jf, ie] = median_model_dispatch(
-                bound, vi, ctx, f0, n_bins)
-
-    return pred, predn
+    return pred_sum / n_draws, predn_sum / n_draws
 
 
-def fit_prediction_cube(ctx, pred, predn, med_obs, so, eo):
+def fit_prediction_cube(ctx, pred, predn, med_obs, so, eo, f0_grid=None):
+    fgrid = F0_GRID if f0_grid is None else np.asarray(f0_grid, dtype=np.float64)
     chi = chi2_from_predictions(pred, med_obs, so, eo)
     chin = chi2_from_predictions(predn, med_obs, so, eo)
     iu, jf, ie = np.unravel_index(int(np.argmin(chi)), chi.shape)
@@ -527,7 +705,7 @@ def fit_prediction_cube(ctx, pred, predn, med_obs, so, eo):
     wt, ws, wu = E_COMBOS[int(ie)]
     wtn, wsn, wun = E_COMBOS[int(ien)]
     u0 = float(U0_GRID[iu])
-    f0 = float(F0_GRID[jf])
+    f0 = float(fgrid[jf])
     alpha, clean_profile = physical_amplitude(ctx, u0, int(ie))
     observed_valid = so & (eo > 0)
     n_bins = int(np.sum(observed_valid))
@@ -548,7 +726,7 @@ def fit_prediction_cube(ctx, pred, predn, med_obs, so, eo):
         'n_missing_newtonian_bins': n_missing_newt,
         'newtonian_absolute_gof': gofn,
         'newt_w': [float(wtn), float(wsn), float(wun)],
-        'newt_f0': float(F0_GRID[jfn]),
+        'newt_f0': float(fgrid[jfn]),
         'delta_chi2_vs_newtonian': float(chin[jfn, ien] - chi[iu, jf, ie]),
         'alpha_physical_bestfit': alpha,
         'observed_profile': np.round(med_obs, 6).tolist(),
@@ -595,23 +773,6 @@ def run():
     c11, c12, c22 = relative_pm_covariance(df)
     rel_corr = c12 / np.sqrt(np.maximum(c11 * c22, 1e-30))
 
-    # Common-random-number population and covariance-aware measurement noise
-    # used by the fitting forward model.
-    pop = make_orbital_population(SEED, s, M)
-    rng = np.random.default_rng(SEED + 17)
-    zra = rng.standard_normal(n)
-    zdec = rng.standard_normal(n)
-    noise_ra, noise_dec = draw_correlated_noise(zra, zdec, c11, c12, c22)
-    nra_i = rng.standard_normal(n)
-    ndec_i = rng.standard_normal(n)
-    rayl = np.sqrt(nra_i ** 2 + ndec_i ** 2) / 1.177
-    ang_i = rng.uniform(0, 2 * np.pi, n)
-    ca_int, sa_int = np.cos(ang_i), np.sin(ang_i)
-    u_int = rng.uniform(0, 1, n)
-    u_sel = rng.uniform(0, 1, n)
-    u_emix = rng.uniform(0, 1, n)
-    vsel_all = mixture_matrix(pop['vt'], u_emix)
-
     m1 = df['mass1_corr'].to_numpy(dtype=float)
     m2 = df['mass2_corr'].to_numpy(dtype=float)
     rs1, rs2 = rstar_au(m1), rstar_au(m2)
@@ -621,11 +782,6 @@ def run():
         return ((2 / 3) * lerp(us_q, ip_q, x, u0)
                 + (1 / 3) * lerp(us_p, ip_p, x, u0))
 
-    def compute_Y0(r3):
-        return {u0: (m2 / mt) * y_orient(r3 / rs2, u0)
-                + (m1 / mt) * y_orient(r3 / rs1, u0) for u0 in U0_GRID}
-
-    Y0_global = compute_Y0(pop['r3'])
     obs_vt = df['v_tilde'].to_numpy(dtype=float)
 
     # Observed per-stratum statistics over the full separation range.
@@ -643,21 +799,60 @@ def run():
         strata.append({'idx': idx, 'med': med, 'so': so, 'eo': eo,
                        'z_med': float(np.median(zpc[idx]))})
 
+    ret_tbl = load_retention_transfer_table()
+    sep_nodes = ret_tbl['sep_nodes']
+    ret_slow_global = ret_tbl['ret_slow_global']
+    ret_fast_global = ret_tbl['ret_fast_global']
+    stratum_ret_slow = ret_tbl['stratum_ret_slow']
+    stratum_ret_fast = ret_tbl['stratum_ret_fast']
+
     contexts = []
-    for st in strata:
+    for i, st in enumerate(strata):
         idx = st['idx']
         order, starts, ends = make_bin_groups(bin_idx_all[idx], n_bins)
         bin_sorted = bin_idx_all[idx][order].astype(np.int64)
         trans_a0, trans_b0, trans_a1, trans_b1, trans_t = \
-            transfer_coefficients(s[idx])
+            transfer_coefficients(
+                s[idx], stratum_ret_slow[i], stratum_ret_fast[i], sep_nodes)
+        mc_draws = []
+        for kdraw in range(N_MC_DRAWS):
+            pop_k = make_orbital_population(SEED + 1000 * kdraw + 13 * i, s[idx], M[idx])
+            rng_k = np.random.default_rng(SEED + 17 + 1000 * kdraw + 13 * i)
+            zra_k = rng_k.standard_normal(len(idx))
+            zdec_k = rng_k.standard_normal(len(idx))
+            nra_k, ndec_k = draw_correlated_noise(
+                zra_k, zdec_k, c11[idx], c12[idx], c22[idx])
+            nri_k = rng_k.standard_normal(len(idx))
+            ndi_k = rng_k.standard_normal(len(idx))
+            rayl_k = np.sqrt(nri_k ** 2 + ndi_k ** 2) / 1.177
+            ang_ik = rng_k.uniform(0, 2 * np.pi, len(idx))
+            u_int_k = rng_k.uniform(0, 1, len(idx))
+            u_sel_k = rng_k.uniform(0, 1, len(idx))
+            u_emix_k = rng_k.uniform(0, 1, len(idx))
+            vsel_k = mixture_matrix(pop_k['vt'], u_emix_k)
+            Y0_laws = {}
+            for tag in ('thermal', 'superthermal', 'uniform'):
+                r3_t = pop_k['r3'][tag]
+                Y0_laws[tag] = np.array([
+                    (m2[idx] / mt[idx]) * y_orient(r3_t / rs2[idx], u0)
+                    + (m1[idx] / mt[idx]) * y_orient(r3_t / rs1[idx], u0)
+                    for u0 in U0_GRID
+                ], dtype=np.float64)
+            mc_draws.append({
+                'ca': pop_k['ca'], 'sa': pop_k['sa'],
+                'noise_ra': nra_k, 'noise_dec': ndec_k,
+                'rayl': rayl_k, 'ca_int': np.cos(ang_ik), 'sa_int': np.sin(ang_ik),
+                'u_int': u_int_k, 'u_sel': u_sel_k, 'u_emix': u_emix_k,
+                'vsel': vsel_k,
+                'Y0_th': Y0_laws['thermal'],
+                'Y0_su': Y0_laws['superthermal'],
+                'Y0_un': Y0_laws['uniform'],
+            })
         contexts.append({
             'idx': idx, 's': s[idx], 'vc2': vc2[idx],
-            'ca': pop['ca'][idx], 'sa': pop['sa'][idx],
-            'noise_ra': noise_ra[idx], 'noise_dec': noise_dec[idx],
-            'rayl': rayl[idx], 'ca_int': ca_int[idx], 'sa_int': sa_int[idx],
-            'u_int': u_int[idx], 'u_sel': u_sel[idx],
-            'fshape': fshape[idx], 'vsel': vsel_all[:, idx],
-            'Y0': {u0: Y0_global[u0][idx] for u0 in U0_GRID},
+            'fshape': fshape[idx], 'mc_draws': mc_draws,
+            'ret_slow': stratum_ret_slow[i], 'ret_fast': stratum_ret_fast[i],
+            'sep_nodes': sep_nodes,
             'order': order, 'starts': starts, 'ends': ends,
             'bin_sorted': bin_sorted,
             'trans_a0': trans_a0, 'trans_b0': trans_b0,
@@ -667,16 +862,23 @@ def run():
 
     out = {'description':
            'Repaired joint selection+interloper+noise+eccentricity forward '
-           'model. Uses measured relative pmra/pmdec covariance, refined '
-           'u0/f0/eccentricity grids, stores full chi2 surfaces and '
-           'degeneracy profiles, applies formal absolute goodness-of-fit '
-           'gates, and validates with independently randomized orbital, '
-           'noise, interloper and selection realizations plus a '
-           'misspecified-interloper-template ensemble.',
+           'model. Uses exact 3D Keplerian orbital projection with r3 matched '
+           'per eccentricity law, programmatic per-stratum empirical '
+           'R_chance<0.01 retention curves loaded from step_020k, multi-draw '
+           'Monte Carlo surface averaging (N_MC_DRAWS=6), measured relative '
+           'pmra/pmdec covariance, refined u0/f0/eccentricity grids plus an '
+           'extended f0<=0.40 stability diagnostic, stores full chi2 surfaces '
+           'and degeneracy profiles, applies formal absolute goodness-of-fit '
+           'gates, and validates with independently randomized orbital, noise, '
+           'interloper and selection realizations plus a misspecified-'
+           'interloper-template ensemble.',
+           'orbital_projection_method': 'exact_3d_keplerian_rotation_matched_r3_per_e_law',
+           'n_mc_draws': int(N_MC_DRAWS),
            'u0_grid': U0_GRID.tolist(),
            'u0_response_support_interval': [float(min(us_p[0], us_q[0])),
                                              float(max(us_p[-1], us_q[-1]))],
            'f0_grid': F0_GRID.tolist(),
+           'f0_grid_extended_diagnostic': F0_GRID_EXTENDED.tolist(),
            'e_combos': [list(c) for c in E_COMBOS],
            'n_e_combos': len(E_COMBOS),
            'noise_covariance': {
@@ -686,18 +888,28 @@ def run():
                'relative_corr_abs_median': float(np.median(np.abs(rel_corr))),
                'relative_corr_abs_p95': float(np.quantile(np.abs(rel_corr), 0.95))},
            'transfer_table': {
-               'sep_nodes_AU': SEP_NODES.tolist(),
-               'ret_slow': RET_SLOW.tolist(),
-               'ret_fast': RET_FAST.tolist()},
-           'tiers': {}}
+               'source_artifact': ret_tbl['source_artifact'],
+               'sep_nodes_AU': sep_nodes.tolist(),
+               'ret_slow_global_reference': ret_slow_global.tolist(),
+               'ret_fast_global_reference': ret_fast_global.tolist(),
+               'per_stratum': {
+                   f'z{i+1}': {
+                       'ret_slow': stratum_ret_slow[i].tolist(),
+                       'ret_fast': stratum_ret_fast[i].tolist(),
+                   } for i in range(5)
+               }},
+           'tiers': {},
+           'extended_f0_grid_sensitivity': {}}
 
     z3_cache = None
     for med_int in INT_MEDIAN_TIERS:
         tier = {'interloper_template_median': med_int, 'strata': []}
+        ext_rows = []
+        ext_costs = []
         for i, (st, ctx) in enumerate(zip(strata, contexts)):
-            pred, predn = forward_surface(ctx, med_int)
+            pred, predn = forward_surface(ctx, med_int, F0_GRID)
             rec, chi, chin = fit_prediction_cube(
-                ctx, pred, predn, st['med'], st['so'], st['eo'])
+                ctx, pred, predn, st['med'], st['so'], st['eo'], F0_GRID)
             rec['stratum'] = f'z{i+1}'
             rec['z_med_pc'] = st['z_med']
             rec['n_pairs'] = int(len(st['idx']))
@@ -708,13 +920,34 @@ def run():
             if med_int == 1.5 and i == 2:
                 z3_cache = {'ctx': ctx, 'pred': pred, 'predn': predn,
                             'st': st}
+            # Extended F0_GRID up to 0.40 sensitivity check (reuses pred + 3 extra f0 points)
+            pred_tail, predn_tail = forward_surface(ctx, med_int, F0_GRID_EXT_TAIL)
+            pred_ext = np.concatenate([pred, pred_tail], axis=1)
+            predn_ext = np.concatenate([predn, predn_tail], axis=0)
+            rec_ext, chi_ext, chin_ext = fit_prediction_cube(
+                ctx, pred_ext, predn_ext, st['med'], st['so'], st['eo'], F0_GRID_EXTENDED)
+            ext_prof_u0 = chi_ext.min(axis=(1, 2))
+            ext_costs.append(ext_prof_u0)
+            ext_rows.append({
+                'stratum': f'z{i+1}',
+                'z_med_pc': st['z_med'],
+                'u0_best': rec_ext['u0_best'],
+                'f0_best': rec_ext['f0_best'],
+                'newt_f0': rec_ext['newt_f0'],
+                'chi2_best': rec_ext['chi2_best'],
+                'delta_chi2_vs_newtonian': rec_ext['delta_chi2_vs_newtonian'],
+                'u0_at_boundary': bool(rec_ext['u0_best'] in (float(U0_GRID[0]), float(U0_GRID[-1]))),
+                'f0_at_upper_bound_0.40': bool(rec_ext['f0_best'] >= float(F0_GRID_EXTENDED[-1]) - 1e-12),
+                'absolute_gof': rec_ext['absolute_gof'],
+            })
             gof = rec['absolute_gof']
             print_status(
                 f"z{i+1} tier{med_int}: u0={rec['u0_best']:.3f} "
                 f"f0={rec['f0_best']:.3f} wU={rec['w_uniform']:.2f} "
                 f"chi2={rec['chi2_best']:.1f}/{gof['dof']}dof "
                 f"(red={gof['reduced_chi2']:.2f}, p={gof['p_value']:.2e}) "
-                f"dChi2Newt={rec['delta_chi2_vs_newtonian']:+.0f}",
+                f"dChi2Newt={rec['delta_chi2_vs_newtonian']:+.0f} "
+                f"[ext0.40: u0={rec_ext['u0_best']:.3f}, f0={rec_ext['f0_best']:.2f}]",
                 "SUCCESS")
 
         rho = np.exp(-np.array([r['z_med_pc'] for r in tier['strata']]) / 260.0)
@@ -726,12 +959,44 @@ def run():
         tier['ambient_exponent_boundary_inclusive_diagnostic'] = float(
             np.polyfit(np.log(rho), np.log(u), 1)[0]) if len(u) >= 3 else None
         tier['n_interior_u0_points'] = int(interior.sum())
+        tier['boundary_saturation_summary'] = {
+            'u0_boundary_hits': int(sum(
+                r['chi2_surface']['u0_at_lower_bound'] or r['chi2_surface']['u0_at_upper_bound']
+                for r in tier['strata'])),
+            'f0_upper_boundary_hits': int(sum(
+                r['chi2_surface']['f0_at_upper_bound'] for r in tier['strata'])),
+            'f0_lower_boundary_hits': int(sum(
+                r['chi2_surface']['f0_at_lower_bound'] for r in tier['strata'])),
+            'newtonian_f0_upper_boundary_hits': int(sum(
+                r['newt_f0'] >= float(F0_GRID[-1]) - 1e-12 for r in tier['strata'])),
+            'f0_upper_bound': float(F0_GRID[-1]),
+        }
         tier['alpha_physical_range'] = [
             float(min(r['alpha_physical_bestfit'] for r in tier['strata'])),
             float(max(r['alpha_physical_bestfit'] for r in tier['strata']))]
         tier['monotone_environment_constraint'] = \
             monotone_environment_constraint(tier['strata'])
         out['tiers'][f'median_{med_int}'] = tier
+
+        u_ext = np.array([r['u0_best'] for r in ext_rows])
+        int_ext = (u_ext > U0_GRID.min()) & (u_ext < U0_GRID.max())
+        z1_eb = int(np.argmin(ext_costs[0]))
+        z5_eb = int(np.argmin(ext_costs[-1]))
+        out['extended_f0_grid_sensitivity'][f'median_{med_int}'] = {
+            'f0_max': float(F0_GRID_EXTENDED[-1]),
+            'u0_sequence': u_ext.tolist(),
+            'f0_sequence': [r['f0_best'] for r in ext_rows],
+            'ambient_exponent_vs_ln_rho': float(
+                np.polyfit(np.log(rho[int_ext]), np.log(u_ext[int_ext]), 1)[0])
+                if int_ext.sum() >= 3 else None,
+            'n_interior_u0_points': int(int_ext.sum()),
+            'u0_boundary_hits': int(sum(r['u0_at_boundary'] for r in ext_rows)),
+            'f0_upper_boundary_hits_at_0.40': int(sum(r['f0_at_upper_bound_0.40'] for r in ext_rows)),
+            'delta_chi2_vs_newtonian_sum': float(sum(r['delta_chi2_vs_newtonian'] for r in ext_rows)),
+            'z5_at_z1_best_delta_chi2': float(ext_costs[-1][z1_eb] - ext_costs[-1][z5_eb]),
+            'n_gof_passed_p_gt_0.01': int(sum(r['absolute_gof']['passed_p_gt_0.01'] for r in ext_rows)),
+            'strata': ext_rows,
+        }
 
     # ---- independent randomized validation ensembles ----
     print_status("Independent orbital/noise-realization validation ensemble",
@@ -765,8 +1030,9 @@ def run():
         if u0_inj is None:
             fac = np.ones(len(idx))
         else:
-            y0t = ((m2[idx] / mt[idx]) * y_orient(popj['r3'] / rs2[idx], u0_inj)
-                   + (m1[idx] / mt[idx]) * y_orient(popj['r3'] / rs1[idx], u0_inj))
+            r3_sel = mixture_values(popj['r3'], real['u_emix'], w_inj)
+            y0t = ((m2[idx] / mt[idx]) * y_orient(r3_sel / rs2[idx], u0_inj)
+                   + (m1[idx] / mt[idx]) * y_orient(r3_sel / rs1[idx], u0_inj))
             fac = np.sqrt(1.0 + 2.0 * y0t)
         vb = mixture_values(popj['vt'], real['u_emix'], w_inj)
         vx = vb * fac * popj['ca'] + real['noise_ra']
@@ -778,7 +1044,8 @@ def run():
         vi = np.sqrt(vxi ** 2 + vyi ** 2) / ctx['vc2']
         fmask = real['u_int'] < f0_inj * ctx['fshape']
         vmix = np.where(fmask, vi, bound)
-        keep = real['u_sel'] < transfer(vmix, ctx['s'])
+        keep = real['u_sel'] < transfer(
+            vmix, ctx['s'], ctx['ret_slow'], ctx['ret_fast'], ctx['sep_nodes'])
         return binned_median_grouped(vmix, keep, ctx['order'], ctx['starts'],
                                      ctx['ends'], ctx['n_bins'])
 
@@ -940,7 +1207,7 @@ def run():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, 'w') as f:
-        json.dump(out, f, indent=2)
+        dump_strict(out, f, indent=2)
     print_status(f"Saved {OUT}", "SUCCESS")
 
 
