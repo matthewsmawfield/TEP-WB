@@ -220,7 +220,7 @@ async function buildStaticSite() {
             .replace(/<div id="manuscript-content"[^>]*style="display:\s*none;"[^>]*>[\s\S]*?<\/div>/g, '')
             .replace(
                 /<!-- Component Loading Script -->[\s\S]*?<\/script>/g,
-                `<!-- Static build - components pre-loaded -->\n    <script>\n        document.addEventListener("DOMContentLoaded", function() {\n            if (window.MathJax && window.MathJax.typesetPromise) {\n                window.MathJax.typesetPromise().catch(function (err) {\n                    console.error("MathJax error:", err.message);\n                });\n            }\n        });\n    </script>`
+                `<!-- Static build - components pre-loaded (MathJax 3 startup typesets automatically) -->`
             )
             .replace(
                 '<main id="main-content" role="main">',

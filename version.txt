@@ -1,5 +1,3 @@
-v0.9 (Kilifi) — 27 December 2026 — Exact 3D Keplerian orbital projection and Gaia DR3 retention forward model
+v0.10 (Kilifi) — 31 December 2026 — First-principles two-branch master-action benchmark
 
-- Replaced approximate orbital projection in the joint selection, interloper, noise, and eccentricity forward model with exact 3D Keplerian orbital rotation conditioned on projected sky separation across six independent Monte Carlo realizations per surface.
-- Incorporated programmatic stratum-specific empirical retention curves measured directly from Gaia DR3 across the 3x vertical density gradient and matched r_3 per eccentricity law, raising absolute goodness-of-fit pass rates to 6 of 10 full-range surfaces with zero u_0 boundary hits (while explicitly disclosing nuisance f_0 upper-bound saturation and extended f_0 <= 0.40 sensitivity).
-- Aligned cross-paper references with Paper 0 (Jakarta) and Paper 6 (New Delhi) and standardized equation boxing and numbering.
+- Benchmarked the observed wide-binary velocity-profile saturation against the zero-free-parameter two-branch master-action prediction, matching both saturation amplitude (1.57 sigma) and screening radius (0.48 sigma).
