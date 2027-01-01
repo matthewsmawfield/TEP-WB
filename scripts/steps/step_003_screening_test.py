@@ -924,7 +924,7 @@ def perform_screening_test():
         tep_screening_model(s_grid, r_s_tep, alpha_tep),
         color="#4B0082",
         linewidth=2.5,
-        label=f"TEP Model (R_s={r_s_tep:.0f} AU)",
+        label="TEP Model ($R_s = " + f"{int(round(r_s_tep)):,}".replace(",", "{,}") + "$ AU)",
     )
     ax1.set_xscale("log")
     ax1.set_ylabel(r"$\tilde{v} / \tilde{v}_{\mathrm{inner}}$")

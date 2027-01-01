@@ -29,6 +29,8 @@ import os
 import numpy as np
 from scipy.optimize import brentq, curve_fit
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 AU = 1.496e11
 M_SUN = 1.989e30
 G = 6.674e-11
@@ -101,9 +103,10 @@ def run():
     # solved on the Galactic nonlinear background, so the propagator
     # suppression of the far field and the compressed transition scale
     # enter the profile itself rather than a rescaling of r_*. ---
-    emb_path = os.path.join(os.path.dirname(__file__), "..", "..",
-                            "..", "TEP", "results",
+    emb_path = os.path.join(PROJECT_ROOT, "data", "reference",
                             "step_32_embedded_propagator.json")
+    if not os.path.exists(emb_path):
+        raise FileNotFoundError(emb_path)
     emb_res = {}
     if os.path.exists(emb_path):
         embj = json.load(open(emb_path))

@@ -1,9 +1,9 @@
 {
-  "version": "0.10",
+  "version": "0.11",
   "codename": "Kilifi",
   "description": "Paper 13: Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries",
-  "date": "2026-12-31",
-  "previous_version": "0.9",
+  "date": "2027-01-01",
+  "previous_version": "0.10",
   "paper": "13",
   "doi": "10.5281/zenodo.19102061"
 }

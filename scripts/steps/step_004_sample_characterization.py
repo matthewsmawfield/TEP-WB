@@ -109,7 +109,7 @@ def characterize_sample():
         
         plt.hexbin(ra_rad, dec_rad, gridsize=50, cmap='viridis', mincnt=1, bins='log')
         plt.colorbar(label='Log10(Count)', orientation='horizontal', pad=0.1)
-        plt.title('Sky Distribution (Equatorial)')
+        plt.title('Sky Distribution (Equatorial)', pad=18)
         plt.grid(True, alpha=0.3)
         plt.savefig(figures_dir / "004_sky_distribution.png", dpi=600)
         print_status("Saved sky_distribution.png", "SUCCESS")

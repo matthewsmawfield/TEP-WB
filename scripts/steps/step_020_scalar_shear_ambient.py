@@ -38,7 +38,7 @@ Corrects three analysis errors in the step_017/019 estimator chain
     ansatz family.
 
 Inputs:  results/outputs/015_derived_operator_profiles.csv (observed)
-         TEP step_56 machinery (embedded solves at the derived u0)
+         data/reference/step_020_embedded_derived_u0.json (pre-solved embedded PDE profiles at derived u0)
 Outputs: results/outputs/020_scalar_shear_ambient.json
 """
 import csv
@@ -108,23 +108,45 @@ def ambient_self_consistent(sector):
 
 
 # ---------------------------------------------------------------------------
-# embedded-solve machinery imported from the TEP repo (same solver state
-# hygiene as step_59: restore every mutable module global on exit)
+# embedded-solve profiles loaded from vendored data/reference table (with
+# optional TEP_EXTERNAL_SOLVER_REPO fallback for non-cached u0 points)
 # ---------------------------------------------------------------------------
+REF_DERIVED_PATH = os.path.join(
+    PROJECT_ROOT, "data", "reference", "step_020_embedded_derived_u0.json"
+)
+
+
 def load_step56():
-    tep = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       "..", "..", "..", "TEP")
-    spec = importlib.util.spec_from_file_location(
-        "step56", os.path.join(tep, "scripts", "steps",
-                               "step_56_embedded_two_branch.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    tep = os.environ.get("TEP_EXTERNAL_SOLVER_REPO", "").strip()
+    if not tep:
+        raise FileNotFoundError(
+            "Requested u0/sector not in data/reference/step_020_embedded_derived_u0.json "
+            "and TEP_EXTERNAL_SOLVER_REPO is not set."
+        )
+    prev_dont_write = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "step56", os.path.join(tep, "scripts", "steps",
+                                   "step_56_embedded_two_branch.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.dont_write_bytecode = prev_dont_write
 
 
 def embedded_profile_at(u0, sector):
-    """Run the resolved embedded solve at the derived ambient and return
-    the orientation-mean y(r/r*) interpolant inputs."""
+    """Return the orientation-mean y(r/r*) interpolant inputs at the derived
+    ambient, loading the vendored PDE reference table when available."""
+    if os.path.exists(REF_DERIVED_PATH):
+        with open(REF_DERIVED_PATH, encoding="utf-8") as fh:
+            ref = json.load(fh).get("sectors", {}).get(sector)
+        if ref is not None and abs(float(ref["u0_derived"]) - float(u0)) < 1e-6:
+            radii = np.asarray(ref["profiles_r_over_rstar"], dtype=float)
+            ym = np.asarray(ref["y_emb"], dtype=float)
+            return radii, ym, float(ref["ambient_PX"])
+
     m = load_step56()
     saved = {k: getattr(m, k) for k in
              ("K", "STARVE", "STARVE_LAM", "KPHI_C", "KPHI_PERT",

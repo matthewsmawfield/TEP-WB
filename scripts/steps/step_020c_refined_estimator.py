@@ -37,6 +37,7 @@ Refinements over step_020 (same corrected ambient semantics):
 Outputs: results/outputs/020c_refined_estimator.json
 """
 import csv
+import hashlib
 import json
 import math
 import os
@@ -51,6 +52,10 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from core.constants import BETA_A, G_T_TRANSITION, K_TWO_BRANCH
+
+REF_STEP56_PATH = os.path.join(
+    PROJECT_ROOT, "data", "reference", "step_56_embedded_two_branch.json"
+)
 
 AU = 1.496e11
 M_SUN = 1.989e30
@@ -91,11 +96,8 @@ def mk_interp(xr, yr):
 def profile_stack():
     """Load the step_56 two-branch profiles keyed by u0 and build a
     log-linear-in-u0 interpolant of y(x; u0) on a common x grid."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    p = os.path.join(here, "..", "..", "..", "TEP", "results",
-                     "step_56_embedded_two_branch.json")
-    tb = json.load(open(p))["two_branch"]
-    grids = {}
+    with open(REF_STEP56_PATH, encoding="utf-8") as fh:
+        tb = json.load(fh)["two_branch"]
     us = sorted(float(u) for u in tb)
     xr = np.asarray(tb[str(us[0])]["r_over_rstar"])
     Y = np.zeros((len(us), xr.size))
@@ -115,6 +117,33 @@ def profile_stack():
         return np.exp((1 - t) * np.log(np.clip(y0, 1e-30, None))
                       + t * np.log(np.clip(y1, 1e-30, None)))
     return y_at, xr, us
+
+
+def perp_profile_stack():
+    """Load the step_56 equatorial perpendicular profiles y_emb_perp(s/r*; u0)
+    across all u0 grid entries and build a log-linear-in-u0 interpolant
+    preserving the inner-shell (s/r*)^{4/3} continuation of mk_interp."""
+    with open(REF_STEP56_PATH, encoding="utf-8") as fh:
+        tb = json.load(fh)["two_branch"]
+    us = sorted(
+        float(u) for u, e in tb.items()
+        if "s_over_rstar" in e and "y_emb_perp" in e
+    )
+    xr = np.asarray(tb[str(us[0])]["s_over_rstar"], dtype=float)
+    interps = [mk_interp(tb[str(u)]["s_over_rstar"], tb[str(u)]["y_emb_perp"])
+               for u in us]
+    us = np.array(us, dtype=float)
+
+    def y_perp_at(x, u0):
+        iu = int(np.clip(np.searchsorted(us, u0), 1, len(us) - 1))
+        t = (np.log(u0) - np.log(us[iu - 1])) / (
+            np.log(us[iu]) - np.log(us[iu - 1])
+        )
+        y0 = np.clip(interps[iu - 1](x), 1e-30, None)
+        y1 = np.clip(interps[iu](x), 1e-30, None)
+        return np.exp((1.0 - t) * np.log(y0) + t * np.log(y1))
+
+    return y_perp_at, xr, us
 
 
 def canonical(x, a, rs):
@@ -227,6 +256,9 @@ def run():
     s, obs, sem = np.array(s), np.array(obs), np.array(sem)
     obs_n = obs / obs[:5].mean()
     p_obs, _ = curve_fit(canonical, s, obs_n, p0=[0.36, 2646], sigma=sem)
+    obs_n_clean = obs / obs[1:5].mean()
+    p_obs_clean, _ = curve_fit(canonical, s, obs_n_clean, p0=[0.36, 2646],
+                               sigma=sem)
 
     df = pd.read_parquet(os.path.join(
         here, "..", "..", "data", "processed",
@@ -234,10 +266,30 @@ def run():
     rng = np.random.default_rng(314159)
 
     y_at, xr, us = profile_stack()
-    OUT = {"u0_derived": U0_DERIVED,
-           "observed_refit": {"alpha": float(p_obs[0]),
-                              "Rs": float(p_obs[1])},
-           "runs": {}}
+    y_perp_at, xr_perp, us_perp = perp_profile_stack()
+    with open(REF_STEP56_PATH, "rb") as fh:
+        ref_sha256 = hashlib.sha256(fh.read()).hexdigest()
+
+    OUT = {
+        "u0_derived": U0_DERIVED,
+        "reference_provenance": {
+            "path": "data/reference/step_56_embedded_two_branch.json",
+            "source": (
+                "Vendored from Paper 0 (TEP) results/step_56_embedded_two_branch.json: "
+                "2D axisymmetric finite-volume two-branch embedded PDE propagator table"
+            ),
+            "sha256": ref_sha256,
+            "u0_grid_monopole": [float(u) for u in us],
+            "u0_grid_perp": [float(u) for u in us_perp],
+        },
+        "observed_refit": {
+            "alpha": float(p_obs[0]),
+            "Rs": float(p_obs[1]),
+            "alpha_bins2_5": float(p_obs_clean[0]),
+            "Rs_bins2_5": float(p_obs_clean[1]),
+        },
+        "runs": {},
+    }
 
     def score(tag, pred):
         pn = pred / pred[:5].mean()
@@ -245,10 +297,13 @@ def run():
         OUT["runs"][tag] = {
             "alpha": float(p[0]), "Rs_AU": float(p[1]),
             "alpha_sigma": float(abs(p[0] - p_obs[0]) / ALPHA_ERR),
+            "alpha_sigma_bins2_5": float(abs(p[0] - p_obs_clean[0]) / ALPHA_ERR),
             "Rs_sigma": float(abs(p[1] - p_obs[1]) / R_S_ERR_TOTAL),
+            "Rs_sigma_bins2_5": float(abs(p[1] - p_obs_clean[1]) / R_S_ERR_TOTAL),
             "profile": pn.tolist()}
-        print("%-46s a=%.3f (%.2f) Rs=%.0f (%.2f)" %
+        print("%-46s a=%.3f (%.2fsig / %.2fsig_b25) Rs=%.0f (%.2fsig)" %
               (tag, p[0], abs(p[0] - p_obs[0]) / ALPHA_ERR,
+               abs(p[0] - p_obs_clean[0]) / ALPHA_ERR,
                p[1], abs(p[1] - p_obs[1]) / R_S_ERR_TOTAL), flush=True)
 
     # A. per-bin masses, single ambient, monopole profile
@@ -289,24 +344,27 @@ def run():
     # G. HEADLINE: orientation-averaged pair at derived ambient.
     #    Mutual force for pair axis at angle theta to the ambient:
     #    perpendicular channel ~ monopole equatorial response y_perp
-    #    (star sits beside the other's compressed wake), parallel
-    #    channel = two-centre solve (stars nested inside each other's
-    #    deep axial wake).  Isotropic pair axes give
-    #    <y> = (2/3) y_perp + (1/3) y_pair_parallel.
-    tb = json.load(open(os.path.join(
-        here, "..", "..", "..", "TEP", "results",
-        "step_56_embedded_two_branch.json")))["two_branch"]["0.15"]
-    fperp = mk_interp(np.asarray(tb["s_over_rstar"]),
-                      np.asarray(tb["y_emb_perp"]))
+    #    (star sits beside the other's compressed wake), evaluated via
+    #    log-linear interpolation in u0 at U0_DERIVED (0.16291),
+    #    parallel channel = two-centre solve at U0_DERIVED (stars nested
+    #    inside each other's deep axial wake).  Isotropic pair axes give
+    #    <y> = (2/3) y_perp(x; u0) + (1/3) y_pair_parallel(x; u0).
     fp = pair_profile_interp()
 
     def y_orient(x, u0=U0_DERIVED):
-        return (2.0 / 3.0) * fperp(x) + (1.0 / 3.0) * fp(x)
+        return (2.0 / 3.0) * y_perp_at(x, u0) + (1.0 / 3.0) * fp(x)
 
     # corr component masses are the canonical mass_total components —
     # used for both the response weights and per-star r*
     pred = forward_per_bin_component(df, s, y_orient)
     score("component_mass_orient_pair", pred)
+
+    # H. Provenance diagnostic: legacy u0=0.15 grid-node evaluation of y_perp
+    def y_orient_u015_gridnode(x, u0=U0_DERIVED):
+        return (2.0 / 3.0) * y_perp_at(x, 0.15) + (1.0 / 3.0) * fp(x)
+
+    pred_u015 = forward_per_bin_component(df, s, y_orient_u015_gridnode)
+    score("component_mass_orient_pair_u015_gridnode", pred_u015)
 
     # I. baseline-window sensitivity of the OBSERVED fit.  Bin 1
     #    (59 AU, N=128, residual -0.10) carries documented unresolved-

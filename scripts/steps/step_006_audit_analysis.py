@@ -103,7 +103,7 @@ def perform_audit():
         
         plt.gca().invert_yaxis()
         plt.xlabel('Bp - Rp (Color)')
-        plt.ylabel('M_G (Absolute Magnitude)')
+        plt.ylabel('$M_G$ (Absolute Magnitude)')
         plt.title('CMD: Disk vs Halo Populations')
         plt.legend()
         plt.grid(True, alpha=0.3)

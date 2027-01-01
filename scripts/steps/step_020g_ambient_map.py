@@ -28,7 +28,7 @@ from scipy.optimize import curve_fit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "..", "..", "results", "outputs")
-TEP_RES = os.path.join(HERE, "..", "..", "..", "TEP", "results")
+REF_DIR = os.path.join(HERE, "..", "..", "data", "reference")
 
 G = 6.674e-11
 M_SUN = 1.989e30
@@ -76,9 +76,9 @@ def load_pair_stack():
 def load_perp_stack():
     """Monopole equatorial (perpendicular-channel) profiles per u0."""
     stack = {}
-    main = json.load(open(os.path.join(TEP_RES,
+    main = json.load(open(os.path.join(REF_DIR,
                           "step_56_embedded_two_branch.json")))["two_branch"]
-    low_path = os.path.join(TEP_RES, "step_56_emb_low_u0.json")
+    low_path = os.path.join(REF_DIR, "step_56_emb_low_u0.json")
     low = json.load(open(low_path)) if os.path.exists(low_path) else {}
     for key, e in list(main.items()) + list(low.items()):
         if "y_emb_perp" in e and "s_over_rstar" in e:

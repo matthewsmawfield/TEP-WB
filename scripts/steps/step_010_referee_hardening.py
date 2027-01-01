@@ -538,7 +538,8 @@ def spatial_substructure(df):
             color="steelblue", edgecolor="k", linewidth=0.5,
         )
         ax.set_xticks(range(len(quartile_df)))
-        ax.set_xticklabels(quartile_df["quartile"], fontsize=7)
+        _q_labels = {"Q1_near": "Q1 (near)", "Q2": "Q2", "Q3": "Q3", "Q4_far": "Q4 (far)"}
+        ax.set_xticklabels([_q_labels.get(q, str(q)) for q in quartile_df["quartile"]], fontsize=7)
         # Read full-sample lag-1 autocorrelation from step_003 summary
         _fit_path = PROJECT_ROOT / "results" / "outputs" / "003_screening_fit_summary.csv"
         if _fit_path.exists():

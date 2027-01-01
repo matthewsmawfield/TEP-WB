@@ -103,7 +103,7 @@
       "check": "generated_markdown_found",
       "passed": true,
       "severity": "error",
-      "detail": "path=/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-WB/D13-TEP-WB-v0.9-Kilifi.md"
+      "detail": "path=/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-WB/D13-TEP-WB-v0.11-Kilifi.md"
     },
     {
       "check": "generated_markdown_matches_core_claims",
@@ -115,7 +115,7 @@
       "check": "version_txt_current",
       "passed": true,
       "severity": "error",
-      "detail": "version.txt first line should be the current release (v0.9)"
+      "detail": "version.txt first line should be the current release (v0.11)"
     },
     {
       "check": "root_citation_bib_volume",
@@ -133,25 +133,25 @@
       "check": "root_citation_cff_version",
       "passed": true,
       "severity": "error",
-      "detail": "root CITATION.cff should have version v0.9"
+      "detail": "root CITATION.cff should have version v0.11"
     },
     {
       "check": "site_citation_cff_version",
       "passed": true,
       "severity": "error",
-      "detail": "site CITATION.cff should have version v0.9"
+      "detail": "site CITATION.cff should have version v0.11"
     },
     {
       "check": "version_json_current",
       "passed": true,
       "severity": "error",
-      "detail": "VERSION.json should have version 0.9"
+      "detail": "VERSION.json should have version 0.11"
     },
     {
       "check": "manifest_json_current",
       "passed": true,
       "severity": "error",
-      "detail": "site/manifest.json should have version v0.9"
+      "detail": "site/manifest.json should have version v0.11"
     },
     {
       "check": "zenodo_description_current",

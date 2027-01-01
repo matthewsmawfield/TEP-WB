@@ -25,7 +25,7 @@ corpus's Gate-A ambient-projection question:
               -- ambient suppression applied twice (propagator + vertex);
               the corpus's historical convention.
 
-Inputs:  ../TEP/results/step_56_embedded_two_branch.json
+Inputs:  data/reference/step_56_embedded_two_branch.json
          results/outputs/015_derived_operator_profiles.csv
 Outputs: results/outputs/019_two_branch_estimator.json
 
@@ -114,7 +114,7 @@ def run():
     p_obs_wt, _ = curve_fit(canonical, s, obs_n, p0=[0.36, 2646],
                             sigma=sem)
 
-    emb_path = os.path.join(here, "..", "..", "..", "TEP", "results",
+    emb_path = os.path.join(PROJECT_ROOT, "data", "reference",
                             "step_56_embedded_two_branch.json")
     embj = json.load(open(emb_path))
     sectors = {"two_branch": embj["two_branch"]}

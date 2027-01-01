@@ -4,8 +4,8 @@
     "R_sun_kpc": 8.2,
     "v_c_kms": 233.0,
     "g_obs_sun_m_s2": 2.145593498447096e-10,
-    "observed_refit_alpha": 0.36570969624095084,
-    "observed_refit_Rs": 2646.1186208205995,
+    "observed_refit_alpha": 0.36570969540945925,
+    "observed_refit_Rs": 2646.11860003422,
     "corrections": [
       "u0 is the scalar-shear gradient u_bar solving u_bar(P_X+2) = g_obs,g_t-normalised -- not the total acceleration (corpus u_sun=0.57 was the wrong variable)",
       "resolved-solve propagator carries ambient suppression once; pure-propagator reading is the honest output",
@@ -288,50 +288,50 @@
         "pure_propagator_deprojected": {
           "q2": 1.0,
           "deprojected": true,
-          "alpha": 0.37102730753320456,
-          "Rs_AU": 3676.0058271175517,
-          "alpha_sigma": 0.4431342743544768,
-          "Rs_sigma": 1.691111997203534
+          "alpha": 0.37102730774809334,
+          "Rs_AU": 3676.005836821069,
+          "alpha_sigma": 0.443134361552841,
+          "Rs_sigma": 1.6911120472690457
         },
         "pure_propagator_raw_s": {
           "q2": 1.0,
           "deprojected": false,
-          "alpha": 0.3924897746966167,
-          "Rs_AU": 5408.966904289059,
-          "alpha_sigma": 2.231673204638823,
-          "Rs_sigma": 4.536696688782364
+          "alpha": 0.3924897769819152,
+          "Rs_AU": 5408.966956645137,
+          "alpha_sigma": 2.2316734643713274,
+          "Rs_sigma": 4.536696808884921
         },
         "single_vertex_S_deprojected": {
           "q2": 0.5338710236806209,
           "deprojected": true,
-          "alpha": 0.21350678826236055,
-          "Rs_AU": 3828.4072833732594,
-          "alpha_sigma": 12.683575664882524,
-          "Rs_sigma": 1.941360693846732
+          "alpha": 0.21350678802394843,
+          "Rs_AU": 3828.407278501375,
+          "alpha_sigma": 12.683575615459235,
+          "Rs_sigma": 1.941360719978908
         },
         "single_vertex_S_raw_s": {
           "q2": 0.5338710236806209,
           "deprojected": false,
-          "alpha": 0.22597801534360093,
-          "Rs_AU": 5637.551885148107,
-          "alpha_sigma": 11.644306741445826,
-          "Rs_sigma": 4.912041484938436
+          "alpha": 0.2259780300001428,
+          "Rs_AU": 5637.552593416206,
+          "alpha_sigma": 11.64430545077637,
+          "Rs_sigma": 4.912042682072227
         },
         "corpus_vertex_S2_deprojected": {
           "q2": 0.2850182699257941,
           "deprojected": true,
-          "alpha": 0.11942518577052663,
-          "Rs_AU": 3931.31601827175,
-          "alpha_sigma": 20.523709205868684,
-          "Rs_sigma": 2.1103405541069797
+          "alpha": 0.11942518890482838,
+          "Rs_AU": 3931.3162583375397,
+          "alpha_sigma": 20.523708875385903,
+          "Rs_sigma": 2.1103409824356647
         },
         "corpus_vertex_S2_raw_s": {
           "q2": 0.2850182699257941,
           "deprojected": false,
-          "alpha": 0.12647186948727948,
-          "Rs_AU": 5791.9680216202105,
-          "alpha_sigma": 19.936485562805945,
-          "Rs_sigma": 5.165598359276865
+          "alpha": 0.1264718797315256,
+          "Rs_AU": 5791.968920402263,
+          "alpha_sigma": 19.936484639827803,
+          "Rs_sigma": 5.165599869241451
         }
       }
     },
@@ -587,50 +587,50 @@
         "pure_propagator_deprojected": {
           "q2": 1.0,
           "deprojected": true,
-          "alpha": 0.7189201510494302,
-          "Rs_AU": 3201.708284956615,
-          "alpha_sigma": 29.43420456737328,
-          "Rs_sigma": 0.912298299073917
+          "alpha": 0.7189201462086118,
+          "Rs_AU": 3201.7082428783715,
+          "alpha_sigma": 29.43420423326271,
+          "Rs_sigma": 0.9122982641119073
         },
         "pure_propagator_raw_s": {
           "q2": 1.0,
           "deprojected": false,
-          "alpha": 0.759265251172692,
-          "Rs_AU": 4694.6892798169965,
-          "alpha_sigma": 32.796296244311755,
-          "Rs_sigma": 3.363827026266662
+          "alpha": 0.7592652472544751,
+          "Rs_AU": 4694.689225341593,
+          "alpha_sigma": 32.796295987084655,
+          "Rs_sigma": 3.363826970948067
         },
         "single_vertex_S_deprojected": {
           "q2": 0.9587775393589246,
           "deprojected": true,
-          "alpha": 0.6959598778220253,
-          "Rs_AU": 3215.4198916940286,
-          "alpha_sigma": 27.520848465089536,
-          "Rs_sigma": 0.9348132526657292
+          "alpha": 0.6959598797976867,
+          "Rs_AU": 3215.419919997579,
+          "alpha_sigma": 27.520848699018952,
+          "Rs_sigma": 0.9348133332731678
         },
         "single_vertex_S_raw_s": {
           "q2": 0.9587775393589246,
           "deprojected": false,
-          "alpha": 0.7349318631857825,
-          "Rs_AU": 4714.871524761488,
-          "alpha_sigma": 30.768513912069306,
-          "Rs_sigma": 3.396967001544973
+          "alpha": 0.7349318645775871,
+          "Rs_AU": 4714.871551193876,
+          "alpha_sigma": 30.768514097343985,
+          "Rs_sigma": 3.396967079079895
         },
         "corpus_vertex_S2_deprojected": {
           "q2": 0.9192543699791542,
           "deprojected": true,
-          "alpha": 0.6735991554673361,
-          "Rs_AU": 3229.0176383859944,
-          "alpha_sigma": 25.6574549355321,
-          "Rs_sigma": 0.9571412439497452
+          "alpha": 0.6735991549615423,
+          "Rs_AU": 3229.017633712665,
+          "alpha_sigma": 25.65745496267359,
+          "Rs_sigma": 0.9571412704079556
         },
         "corpus_vertex_S2_raw_s": {
           "q2": 0.9192543699791542,
           "deprojected": false,
-          "alpha": 0.7112430771437781,
-          "Rs_AU": 4734.878365181867,
-          "alpha_sigma": 28.794448408568936,
-          "Rs_sigma": 3.4298189562582384
+          "alpha": 0.7112430852920326,
+          "Rs_AU": 4734.878484200128,
+          "alpha_sigma": 28.794449156881115,
+          "Rs_sigma": 3.4298191858225087
         }
       }
     },
@@ -886,59 +886,59 @@
         "pure_propagator_deprojected": {
           "q2": 1.0,
           "deprojected": true,
-          "alpha": 0.731247554243073,
-          "Rs_AU": 3263.2654934603847,
-          "alpha_sigma": 30.46148816684351,
-          "Rs_sigma": 1.0133774591786293
+          "alpha": 0.7312475491147763,
+          "Rs_AU": 3263.265440440681,
+          "alpha_sigma": 30.461487808776422,
+          "Rs_sigma": 1.0133774062503462
         },
         "pure_propagator_raw_s": {
           "q2": 1.0,
           "deprojected": false,
-          "alpha": 0.7730428902930866,
-          "Rs_AU": 4794.9635752752,
-          "alpha_sigma": 33.94443283767798,
-          "Rs_sigma": 3.5284810417973738
+          "alpha": 0.7730428942788782,
+          "Rs_AU": 4794.963632742205,
+          "alpha_sigma": 33.94443323911825,
+          "Rs_sigma": 3.528481170292258
         },
         "single_vertex_S_deprojected": {
           "q2": 1.0454358181617052,
           "deprojected": true,
-          "alpha": 0.7564920578156458,
-          "Rs_AU": 3248.1662316796755,
-          "alpha_sigma": 32.56519679789124,
-          "Rs_sigma": 0.9885839258769721
+          "alpha": 0.7564920515797091,
+          "Rs_AU": 3248.166168474189,
+          "alpha_sigma": 32.565196347520825,
+          "Rs_sigma": 0.9885838562232659
         },
         "single_vertex_S_raw_s": {
           "q2": 1.0454358181617052,
           "deprojected": false,
-          "alpha": 0.7998234889995837,
-          "Rs_AU": 4772.592469981771,
-          "alpha_sigma": 36.17614939655274,
-          "Rs_sigma": 3.4917468787539754
+          "alpha": 0.7998234803033226,
+          "Rs_AU": 4772.592373216786,
+          "alpha_sigma": 36.17614874115528,
+          "Rs_sigma": 3.4917467539943607
         },
         "corpus_vertex_S2_deprojected": {
           "q2": 1.092936049895434,
           "deprojected": true,
-          "alpha": 0.782433521295168,
-          "Rs_AU": 3232.957102284953,
-          "alpha_sigma": 34.72698542118476,
-          "Rs_sigma": 0.9636099859841604
+          "alpha": 0.7824335215201633,
+          "Rs_AU": 3232.957099429088,
+          "alpha_sigma": 34.72698550922534,
+          "Rs_sigma": 0.9636100154267127
         },
         "corpus_vertex_S2_raw_s": {
           "q2": 1.092936049895434,
           "deprojected": false,
-          "alpha": 0.8273558103531001,
-          "Rs_AU": 4750.049936283831,
-          "alpha_sigma": 38.470509509345774,
-          "Rs_sigma": 3.454731224077556
+          "alpha": 0.8273557987080556,
+          "Rs_AU": 4750.049792062576,
+          "alpha_sigma": 38.47050860821636,
+          "Rs_sigma": 3.4547310213930307
         }
       }
     }
   },
   "verdict": {
     "observed": {
-      "alpha": 0.36570969624095084,
+      "alpha": 0.36570969540945925,
       "alpha_err": 0.012,
-      "Rs_AU": 2646.1186208205995,
+      "Rs_AU": 2646.11860003422,
       "Rs_err": 609.0
     },
     "ambient_jitter_scales": {
@@ -958,29 +958,29 @@
     "per_sector": {
       "two_branch": {
         "u0": 0.16291055903046853,
-        "alpha_pred": 0.37102730753320456,
-        "Rs_pred": 3676.0058271175517,
-        "alpha_sigma": 0.4431342743544768,
-        "Rs_sigma": 1.691111997203534,
-        "joint_chi2": 3.0562277721933944,
+        "alpha_pred": 0.37102730774809334,
+        "Rs_pred": 3676.005836821069,
+        "alpha_sigma": 0.443134361552841,
+        "Rs_sigma": 1.6911120472690457,
+        "joint_chi2": 3.056228018807347,
         "baryonic_share": 0.48361931727430274
       },
       "baseline": {
         "u0": 0.20735190525223765,
-        "alpha_pred": 0.7189201510494302,
-        "Rs_pred": 3201.708284956615,
-        "alpha_sigma": 29.43420456737328,
-        "Rs_sigma": 0.912298299073917,
-        "joint_chi2": 867.2046867004711,
+        "alpha_pred": 0.7189201462086118,
+        "Rs_pred": 3201.7082428783715,
+        "alpha_sigma": 29.43420423326271,
+        "Rs_sigma": 0.9122982641119073,
+        "joint_chi2": 867.2046669681221,
         "baryonic_share": 0.3427527409146448
       },
       "exp_interp": {
         "u0": 0.21341534854176858,
-        "alpha_pred": 0.731247554243073,
-        "Rs_pred": 3263.2654934603847,
-        "alpha_sigma": 30.46148816684351,
-        "Rs_sigma": 1.0133774591786293,
-        "joint_chi2": 928.9291952135185,
+        "alpha_pred": 0.7312475491147763,
+        "Rs_pred": 3263.265440440681,
+        "alpha_sigma": 30.461487808776422,
+        "Rs_sigma": 1.0133774062503462,
+        "joint_chi2": 928.9291732917333,
         "baryonic_share": 0.3235333299435921
       }
     },

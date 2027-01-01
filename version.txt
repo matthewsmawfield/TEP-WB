@@ -1,3 +1,5 @@
-v0.10 (Kilifi) — 31 December 2026 — First-principles two-branch master-action benchmark
+v0.11 (Kilifi) — 1 January 2027 — Consistent Solar-circle two-branch interpolation, vendored embedded propagator, and forward-prescription sensitivity
 
-- Benchmarked the observed wide-binary velocity-profile saturation against the zero-free-parameter two-branch master-action prediction, matching both saturation amplitude (1.57 sigma) and screening radius (0.48 sigma).
+- Evaluated the equatorial perpendicular and two-centre axial embedded scalar-response channels consistently at the self-consistent Solar-circle scalar-shear background (u_0 = 0.1629), refining the zero-free-parameter per-component-shell orientation-averaged prediction to R_s = 2,815 AU (0.28 sigma) and alpha_sat = 0.327 (1.14 sigma against the raw bins 1-5 total uncertainty 0.366 +/- 0.034; 0.45 sigma against the inverse-variance-weighted 5-bin baseline 0.337 +/- 0.023; 1.6 sigma stat against the inner-bin-cleaned plateau 0.346).
+- Quantified the 97.8% sample-attrition power scaling of the stacked 8-cut subset (reducing expected <9 kAU |Z|-slope SNR from +6.46 sigma to <= 0.96 sigma before |Z|-range compression) and documented the full forward-modeling prescription hierarchy across per-component shells (2,815-3,024 AU), total-mass monopoles (3,676-4,674 AU), and pure axial-wake alignment (4,973-6,872 AU).
+- Packaged the pre-solved two-branch embedded elliptic-operator reference tables with cryptographic checksum provenance inside the repository for standalone end-to-end reproducibility.

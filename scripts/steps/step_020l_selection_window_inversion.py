@@ -37,7 +37,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "..", "..", "results", "outputs")
-TEP_RES = os.path.join(HERE, "..", "..", "..", "TEP", "results")
+REF_DIR = os.path.join(HERE, "..", "..", "data", "reference")
 
 G = 6.674e-11
 M_SUN = 1.989e30
@@ -82,24 +82,26 @@ def load_pair_stack():
                 np.asarray([r["d_over_rstar"] for r in rows]),
                 np.asarray([r.get("y_pair_direct", r["y_pair"])
                             for r in rows]))
-    p59 = os.path.join(TEP_RES, "step_59_two_center.json")
-    if os.path.exists(p59):
-        d59 = json.load(open(p59)).get("two_branch", {})
-        for u0_s, rr in d59.items():
-            u0 = float(u0_s)
-            if u0 > 0.23 and u0 not in st:
-                st[u0] = (
-                    np.asarray([r["d_over_rstar"] for r in rr]),
-                    np.asarray([r.get("y_pair_direct", r["y_pair"]) for r in rr]),
-                )
+    p59 = os.path.join(REF_DIR, "step_59_two_center.json")
+    if not os.path.exists(p59):
+        raise FileNotFoundError(p59)
+    with open(p59, encoding="utf-8") as fh:
+        d59 = json.load(fh).get("two_branch", {})
+    for u0_s, rr in d59.items():
+        u0 = float(u0_s)
+        if u0 > 0.23 and u0 not in st:
+            st[u0] = (
+                np.asarray([r["d_over_rstar"] for r in rr]),
+                np.asarray([r.get("y_pair_direct", r["y_pair"]) for r in rr]),
+            )
     return st
 
 
 def load_perp_stack():
     st = {}
     main = json.load(open(os.path.join(
-        TEP_RES, "step_56_embedded_two_branch.json")))["two_branch"]
-    lp = os.path.join(TEP_RES, "step_56_emb_low_u0.json")
+        REF_DIR, "step_56_embedded_two_branch.json")))["two_branch"]
+    lp = os.path.join(REF_DIR, "step_56_emb_low_u0.json")
     low = json.load(open(lp)) if os.path.exists(lp) else {}
     for k, e in list(main.items()) + list(low.items()):
         if "y_emb_perp" in e and "s_over_rstar" in e:

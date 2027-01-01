@@ -6,8 +6,8 @@
 ![TEP-WB: Temporal Shear Recovery in Gaia DR3 Wide Binaries](site/public/image.webp)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.10 (Kilifi)  
-**First published:** 19 March 2026 · **Last updated:** 31 December 2026
+**Version:** v0.11 (Kilifi)  
+**First published:** 19 March 2026 · **Last updated:** 1 January 2027
 **Status:** Preprint (Open for Collaboration)  
 **DOI:** [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061)  
 **Website:** [https://mlsmawfield.com/tep/wb/](https://mlsmawfield.com/tep/wb/)  
@@ -29,23 +29,13 @@ From 341,315 high-purity systems, the analysis identifies a screening transition
 
 The transition is strongly preferred under diagonal, AR(1) and Gaussian-process covariance treatments; even the most conservative covariance-aware comparison gives $\Delta\chi² \ge 1{,}072$ against a flat Newtonian profile and $\Delta\chi² \ge 283$ against a constant boost.
 
-At large separation the profile saturates at $\alpha_{\rm sat} = 0.366 \pm 0.012$, roughly 35–40% above the Keplerian baseline, in close agreement with the first-principles two-branch master-action prediction ($\alpha_{\rm sat}^{\rm pred} = 0.347$, $R_s^{\rm pred} = 2{,}940$ AU; $1.57\sigma$ and $0.48\sigma$). Broader smooth-transition fits preserve the same few-thousand-AU onset.
+At large separation the profile saturates at $\alpha_{\rm sat} = 0.366 \pm 0.012$ ($0.346$ when excluding the companion-diluted innermost bin), roughly 35–40% above the Keplerian baseline. On the solved Solar-circle scalar-shear background ($u_0 = 0.1629$), the zero-parameter two-branch embedded operator under per-component stellar screening shells and orientation-averaged two-centre mutual force yields $R_s^{\rm pred} = 2{,}815$ AU ($0.28\sigma$) and $\alpha_{\rm sat}^{\rm pred} = 0.327$ ($1.6\sigma$ against the inner-bin-cleaned plateau $0.346$; $3.3\sigma$ against the raw bins 1–5 normalization $0.366 \pm 0.012$), within a forward-modeling prescription range of $R_s^{\rm pred} = 2{,}815$–$3{,}024$ AU for per-component shells and $3{,}676$–$4{,}674$ AU for total-mass monopoles ($\alpha_{\rm sat}^{\rm pred} = 0.326$–$0.371$; extending to $4{,}973$–$6{,}872$ AU only under pure axial-wake alignment). Broader smooth-transition fits preserve the same few-thousand-AU onset.
 
 The signal also shows the environmental ordering required by TEP. With a non-circular metallicity guardrail that uses a conservative external $\beta_{\rm MLR}$ prior unless independent spectroscopic metallicities are cached, the lower-density high-$|Z|$ population transitions at smaller radius than the higher-density midplane. The headline comparison is the joint profile-likelihood fit, which shares one saturation amplitude across environments—the physically prescribed constraint, since screening modulates the recovery scale while the ambient-floor-limited plateau is a shared response at fixed environment—and returns $R_s = 3{,}447 \pm 358$ versus $4{,}912 \pm 818$ AU (ratio $0.702 \pm 0.072$) with constrained joint likelihood-ratio $\Delta\chi² = 60.3$ ($p = 8.1 \times 10^{-15}$; the marginal intervals are positively correlated through the shared amplitude $\alpha_{\rm sat}$), the ordering preserved in 100% of resamples. In the full-range 3D Keplerian forward model with stratum-specific Gaia selection transfer, forcing the highest-altitude stratum to retain the midplane response is rejected by $\Delta\chi² = 148$ (interloper template 1.5) or $\Delta\chi² = 114$ (template 2.5), while the unconstrained response $u_0$ decreases with $|Z|$ at zero $u_0$ boundary hits (the degeneracy-coupled nuisance interloper normalization $f_0$ reaches its $0.25$ upper grid boundary in $5/5$ template-1.5, $2/5$ template-2.5, and $10/10$ Newtonian fits, and extending the $f_0$ grid to $0.40$ preserves zero $u_0$ boundary hits, strong Newtonian rejection, and significant endpoint ordering). The model-free permutation test confirms the ordering at $p \le 10^{-4}$ (0 exceedances in $10{,}000$ realizations; fixed-amplitude protocol: $R_s = 4{,}662 \pm 196$ versus $7{,}131 \pm 1{,}341$ AU), as does the solar-track control ($R_s = 4{,}145 \pm 276$ versus $6{,}856 \pm 920$ AU; $p \le 10^{-3}$), whose zero-metallicity-correction selection additionally breaks the $|Z|$–metallicity correlation by construction. The transition scale furthermore rises with system mass ($R_s = 2{,}778$, $2{,}966$, $4{,}848$ AU across mass terciles; measured exponent $n = 0.64$ with 86% of resamples positive), consistent with the derived radius law $R_s \propto M^{1/2}$. A five-bin $|Z|$ stratification confirms the density-dependent scaling: the environmental ordering is quantified by an empirical density-scaling exponent, $R_s \propto \rho_{\rm amb}^{p}$ with $p \approx 0.4 \pm 0.1$ under free fits of the same stratified radii—consistent with the square-root benchmark $p = 1/2$ predicted by the planar two-branch kinetic response and the $\rho^{1/3}$ quartic equilibrium channel alike (whereas the inverse-power chameleon potential that historically motivated writing $p = 1/(n+1)$ is excluded for the TEP coupling $\beta_A = -1$, Smawfield 2025a, F1). The ordering itself is selection-independent: restricted to the window below 9 kAU where the purity cut removes fewer than 2% of pairs, the per-separation median-$\tilde v$ ordering is monotone in $|Z|$ in every bin, reaches $+0.043 \pm 0.006$ ($6.9\sigma$, 100% bootstrap-positive) at $s > 3$ kAU, and is unchanged with no purity cut applied at all. Under bound-probability weighting the profiles rise monotonically to the widest measured separations, the absolute high- versus low-$|Z|$ contrast grows to $+0.094 \pm 0.018$ ($5.3\sigma$) at $s = 15$–$30$ kAU, and a mixture deconvolution leaves the bound-component median elevated at $s = 20$–$50$ kAU under interloper fractions up to three times the prior estimate. Scrambling tests and phase-mixed Newtonian orbital forward models fail to reproduce the observed screening preference. The wide-binary anomaly is therefore not a generic low-acceleration excess but a structured, environmentally modulated screening transition—one whose morphology, onset scale, and environmental ordering are quantitatively consistent with the conformal scalar field of TEP and are not reproduced by the Newtonian orbital-projection or MOND/EFE parameterizations tested here.
 
 Keywords: Temporal Equivalence Principle – wide binaries – Gaia DR3 – weak-field gravity – Temporal Shear recovery – environmental transition morphology – Temporal Topology – Temporal Shear – modified gravity – MOND
 
 Current manuscript source: [1_abstract.html](site/components/1_abstract.html).
-
-## Overview
-
-The Gaia DR3 catalog of over one million wide binaries opens a precise window onto gravity in the weak-field regime ($a \lesssim 10^{-10}$ m/s$^2$), yet whether the observed velocity excess reflects modified gravity or unresolved systematics remains contested.
-
-In the Temporal Equivalence Principle (TEP), a conformal scalar field modulates matter proper time as $\mathrm{d}\tau/\mathrm{d}t \approx A(\phi)$, with $A(\phi)=\exp(\beta\phi/M_{\rm Pl})$. The Cepheid-calibrated response scale is denoted $\kappa_{\rm Cep}$, while the wide-binary transition is parameterized independently by the velocity-profile saturation amplitude $\alpha_{\rm sat}$, not by a bare scalar coupling. This paper tests whether the Gaia wide-binary anomaly is better described as smooth Temporal Shear recovery in weak-field environments.
-
-From 341,315 high-purity systems, the analysis identifies a screening transition at $R_s = 2{,}646 \pm 182$ AU (statistical; $\pm 609$ AU total), strongly preferred over both a flat Newtonian profile ($\Delta \chi^2 = 14{,}845$) and a constant boost ($\Delta \chi^2 = 3{,}583$). The transition is strongly preferred under diagonal, AR(1) and Gaussian-process covariance treatments; even the most conservative covariance-aware comparison gives $\Delta\chi^2 \ge 1{,}072$ against a flat Newtonian profile and $\Delta\chi^2 \ge 283$ against a constant boost. At large separation the profile saturates at $\alpha_{\rm sat} = 0.366 \pm 0.012$, roughly 35–40% above the Keplerian baseline. Broader smooth-transition fits preserve the same few-thousand-AU onset.
-
-The signal also shows the environmental ordering required by TEP. With a non-circular metallicity guardrail that uses a conservative external $\beta_{\rm MLR}$ prior unless independent spectroscopic metallicities are cached, the lower-density high-$|Z|$ population transitions at smaller radius than the higher-density midplane ($R_s = 4{,}662 \pm 196$ versus $7{,}131 \pm 1{,}341$ AU), confirmed by a solar-track control ($R_s = 4{,}145 \pm 276$ versus $6{,}856 \pm 920$ AU; permutation $p < 10^{-4}$ for the full sample and $p < 10^{-3}$ for the solar track). Scrambling tests and phase-mixed Newtonian orbital forward models fail to reproduce the observed screening preference. The wide-binary anomaly is therefore not a generic low-acceleration excess but a structured, environmentally modulated screening transition—one whose morphology, onset scale, and environmental ordering are quantitatively consistent with the conformal scalar field of TEP and are not reproduced by the Newtonian orbital-projection or MOND/EFE parameterizations tested here.
 
 ## The TEP Research Program
 
@@ -73,12 +63,14 @@ The signal also shows the environmental ordering required by TEP. With a non-cir
 
 ```text
 TEP-WB/
-├── data/                    # Gaia DR3 catalogs and processed samples
+├── data/                    # Gaia DR3 catalogs, processed samples, and reference PDE tables
+│   ├── processed/           # Cleaned binary samples
+│   ├── raw/                 # Original Gaia data (auto-downloaded)
+│   └── reference/           # Vendored two-branch embedded PDE propagator tables
 ├── logs/                    # Execution logs
-├── manuscripts/             # Generated PDF/Markdown outputs
 ├── results/                 # Analytical outputs and figures
 ├── scripts/
-│   ├── steps/               # Sequential analysis pipeline
+│   ├── steps/               # Sequential analysis pipeline (step_000 through step_020q)
 │   └── utils/               # Shared utilities
 ├── site/
 │   └── components/          # HTML source of truth for manuscript
@@ -99,13 +91,13 @@ To reproduce the analysis and generate the manuscript:
    ```bash
    python3 scripts/steps/run_all_steps.py
    ```
-   This canonical runner executes `step_000` through `step_013`, including catalog ingestion, non-circular kinematic calibration guardrails, screening and environmental fits, robustness diagnostics, the authoritative MOND+EFE comparison, a Newtonian orbital forward-model null, and the claim consistency audit.
+   This canonical runner executes all 38 pipeline steps (`step_000` through `step_020q`), including catalog ingestion, non-circular kinematic calibration guardrails, screening and environmental fits, robustness diagnostics, the authoritative MOND+EFE comparison, a Newtonian orbital forward-model null, the claim consistency audit, two-branch embedded-operator closure, selection-window inversions, and the full-range 3D Keplerian joint forward model.
 
 3. **Build Manuscript:**
    ```bash
    npm run build:markdown --prefix site
    ```
-   The final manuscript will be available at `D13-TEP-WB-v0.10-Kilifi.md`.
+   The final manuscript will be available at `D13-TEP-WB-v0.11-Kilifi.md`.
 
 ## Citation
 
@@ -116,7 +108,7 @@ To reproduce the analysis and generate the manuscript:
   journal={Zenodo},
   year={2026},
   doi={10.5281/zenodo.19102061},
-  note={Preprint v0.10 (Kilifi)}
+  note={Preprint v0.11 (Kilifi)}
 }
 ```
 

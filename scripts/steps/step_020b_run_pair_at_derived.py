@@ -6,24 +6,54 @@ step_020).  Produces y_pair(d/r*) for the refined estimator.
 import importlib.util
 import json
 import os
+import sys
 
 import numpy as np
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+REF_PAIR_PATH = os.path.join(PROJECT_ROOT, "data", "reference", "step_020bef_pair_profiles.json")
 
 U0 = 0.16291036984356919
 D_LIST = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
 
 
 def load(rel):
-    here = os.path.dirname(os.path.abspath(__file__))
-    tep = os.path.join(here, "..", "..", "..", "TEP")
-    spec = importlib.util.spec_from_file_location(
-        "s59", os.path.join(tep, "scripts", "steps", rel))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    tep = os.environ.get("TEP_EXTERNAL_SOLVER_REPO", "").strip()
+    if not tep:
+        raise FileNotFoundError(
+            "Vendored reference data/reference/step_020bef_pair_profiles.json missing "
+            "and TEP_EXTERNAL_SOLVER_REPO is not set."
+        )
+    prev_dont_write = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "s59", os.path.join(tep, "scripts", "steps", rel))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.dont_write_bytecode = prev_dont_write
 
 
 def main():
+    if os.path.exists(REF_PAIR_PATH) and not os.environ.get("TEP_EXTERNAL_SOLVER_REPO", "").strip():
+        with open(REF_PAIR_PATH, encoding="utf-8") as fh:
+            ref = json.load(fh)["derived_u0"]
+        if abs(float(ref["u0"]) - U0) < 1e-6:
+            rows = ref["rows"]
+            for r in rows:
+                print("d=%.2f y=%.4f y_dir=%.4f"
+                      % (r["d_over_rstar"], r["y_pair"], r["y_pair_direct"]),
+                      flush=True)
+            out = {"u0": U0, "sector": "two_branch", "rows": rows}
+            dest = os.path.join(PROJECT_ROOT, "results", "outputs",
+                                "020b_pair_profile_derived_u0.json")
+            with open(dest, "w", encoding="utf-8") as fh:
+                json.dump(out, fh, indent=2)
+            print("wrote", dest)
+            return
+
     s59 = load("step_59_two_center.py")
     m = s59.m
     saved = {k: getattr(m, k) for k in

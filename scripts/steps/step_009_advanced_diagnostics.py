@@ -883,7 +883,7 @@ def fine_z_stratification(df):
         rho_grid = np.array([galactic_baryonic_density(z) for z in Z_grid])
         rs_pred = np.exp(chameleon_log(np.log(rho_grid), *popt_cham))
         ax1.plot(Z_grid * 1000, rs_pred, "b-", linewidth=1.5,
-                 label=f"Scaling fit: $n = {n_inferred:.1f} \\pm {n_err:.1f}$")
+                 label=f"Scaling fit: $p = {exponent:.2f} \\pm {exponent_err:.2f}$")
     ax1.set_xlabel("$|Z|$ [pc]")
     ax1.set_ylabel("$R_s$ [AU]")
     ax1.set_title("Screening Radius vs Galactic Height (5 bins)")

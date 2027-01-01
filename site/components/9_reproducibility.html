@@ -21,9 +21,10 @@
  <div class="code-block">
 <pre>
 TEP-WB/
-├── data/                          # Gaia DR3 catalogs and processed samples
+├── data/                          # Gaia DR3 catalogs, processed samples, and reference PDE tables
 │   ├── processed/                 # Cleaned binary samples
-│   └── raw/                       # Original Gaia data (auto-downloaded)
+│   ├── raw/                       # Original Gaia data (auto-downloaded)
+│   └── reference/                 # Vendored two-branch embedded PDE propagator tables
 ├── logs/                          # Execution logs
 ├── results/                         # Analytical outputs and figures
 ├── scripts/
@@ -48,7 +49,7 @@ TEP-WB/
 │   │   ├── step_017_radius_law_estimator_check.py
 │   │   ├── step_018_environmental_covariate_audit.py
 │   │   ├── step_019_two_branch_estimator.py
-│   │   ├── step_020_scalar_shear_ambient.py (+ step_020b&ndash;step_020p variants)
+│   │   ├── step_020_scalar_shear_ambient.py (+ step_020b&ndash;step_020q variants)
 │   │   └── run_all_steps.py       # Master pipeline runner
 │   └── utils/                     # Shared analysis utilities
 ├── site/
@@ -141,13 +142,13 @@ npm run build:markdown --prefix site
  </tr>
  <tr>
  <td>Runtime</td>
- <td colspan="2">~2-4 hours (full canonical pipeline, steps 000&ndash;019)</td>
+ <td colspan="2">~2-4 hours (full canonical pipeline, all 38 pipeline steps 000&ndash;020q)</td>
  <td>~3 hours (M4 Pro)</td>
  </tr>
  </table>
 
  <h4>Detailed Pipeline Steps</h4>
- <p>The canonical analysis pipeline consists of the deterministic step sequence 000&ndash;019 executed by the master runner, followed by the specialized audit and forward-model steps (020 series) documented in the text. Each step produces JSON/CSV outputs and logs for full traceability:</p>
+ <p>The canonical analysis pipeline consists of all 38 deterministic pipeline steps (<code>000</code>&ndash;<code>020q</code>) executed sequentially by the master runner (<code>run_all_steps.py</code>). Each step produces JSON/CSV outputs and logs for full traceability:</p>
 
  <h5>Step 000: Catalog Ingestion</h5>
  <ul>
@@ -223,7 +224,7 @@ npm run build:markdown --prefix site
  <ul>
  <li><strong>step_014_shell_consistency.py</strong> &mdash; Evaluate the resolved nested two-body screening operator $\mathcal R(s) = \mathcal S_\Sigma(X_{\rm env})^2\,y(s)$, where $y$ is the exact flux-conserving profile $y[1+y^2(r_*/r)^4]=1$ (superseded for comparable-mass pairs by the complete two-branch PDE solves of Steps 019&ndash;020), $r_*=\sqrt{GM/g_t}$ is the derived shell radius with $g_t = cH_0/(2|\beta_A|)$, and $X_{\rm env}$ is the embedding ambient of the hierarchy level above the pair — the dominant member's field for hierarchical systems (giving $\mathcal R \to y^3 \sim s^4$ deep inside the shell) and the Galactic field for comparable-mass binaries (giving the $\sim s^{4/3}$ transition) — across the separation ladder (Cassini conjunction, 1 AU, Saturn, Earth&ndash;Moon, wide-binary transition, Oort cloud) and the environmental operator $\mathcal S_\Sigma(\mathcal E) = [1+(g/g_t)^2]^{-1}$ at benchmark field strengths. Verifies that all Solar-System constraints sit deep inside the solar screening shell while the wide-binary companion samples the shell boundary, and computes the amplitude ledger relating the observed $\alpha_{\rm sat}$ plateau to the ambient-floor-limited partial recovery.</li>
  <li><strong>step_015_derived_operator_forward.py</strong> &mdash; Forward-model test of the inner-shell flux-conserving $s^{4/3}$ transition profile against the real 341,315-binary catalog across the $[1+(R_s/r)^k]^{-1}$ power-law family ($k = 0.8\ldots4$), recovering $\chi^2_{\rm red} \approx 8.4$ (versus $18.3$ for $k = 4$) and an empirical ambient floor $S_{\rm env} \approx 0.45$ matching the two-branch far-field suppression $y_{\rm far} = 0.420$.</li>
- <li><strong>step_019_two_branch_estimator.py, step_020_scalar_shear_ambient.py (+ step_020b&ndash;step_020p)</strong> &mdash; Two-branch chronometric kinetic sector evaluation ($\frac{k}{\sqrt{2}}qy^2 + q^2 y^3 = 1$, importing canonical $g_t$ and $k = 16.03$ from <code>core.constants</code>) solving the self-consistent Solar-circle scalar-shear ambient $u_0 = 0.1629$ ($48.4\%$ baryonic $v_c^2$ share), pure embedded PDE deprojection ($\alpha_{\rm sat}^{\rm pred} = 0.371$, $0.44\sigma$; unit-term cubic excluded at $29.4\sigma$), per-component stellar-shell orientation-averaged two-centre refinement ($R_s^{\rm pred} = 2{,}940$ AU, $0.48\sigma$, <code>step_020c</code>), vertical disk ambient diagnostics (<code>step_020d</code>&ndash;<code>step_020j</code>), selection-window and CDF deconvolution tests (<code>step_020k</code>&ndash;<code>step_020o</code>), and full-range joint selection-transfer + interloper + covariance-aware PM-noise + eccentricity forward modeling across 5 $|Z|$ strata, with saved chi2 surfaces, absolute goodness-of-fit gates, parameter-degeneracy profiles, and independent orbital/noise-realization injection ensembles (<code>step_020p</code>).</li>
+ <li><strong>step_019_two_branch_estimator.py, step_020_scalar_shear_ambient.py (+ step_020b&ndash;step_020q)</strong> &mdash; Two-branch chronometric kinetic sector evaluation ($\frac{k}{\sqrt{2}}qy^2 + q^2 y^3 = 1$, importing canonical $g_t$ and $k = 16.03$ from <code>core.constants</code> and loading vendored PDE tables from <code>data/reference/</code>) solving the self-consistent Solar-circle scalar-shear ambient $u_0 = 0.1629$ ($48.4\%$ baryonic $v_c^2$ share), pure embedded PDE deprojection ($\alpha_{\rm sat}^{\rm pred} = 0.371$, $0.44\sigma$; unit-term cubic excluded at $29.4\sigma$), per-component stellar-shell orientation-averaged two-centre refinement interpolated consistently at $u_0 = 0.1629$ ($R_s^{\rm pred} = 2{,}815$ AU, $0.28\sigma$, $\alpha_{\rm sat}^{\rm pred} = 0.327$; prescription range $2{,}815\text{–}3{,}024$ AU per-component shells, $3{,}676\text{–}4{,}674$ AU total-mass monopoles, <code>step_020c</code>), vertical disk ambient diagnostics (<code>step_020d</code>&ndash;<code>step_020j</code>), selection-window and CDF deconvolution tests (<code>step_020k</code>&ndash;<code>step_020o</code>), and full-range joint selection-transfer + interloper + covariance-aware PM-noise + eccentricity forward modeling across 5 $|Z|$ strata, with saved $\chi^2$ surfaces, absolute goodness-of-fit gates, parameter-degeneracy profiles, independent orbital/noise-realization injection ensembles (<code>step_020p</code>), and critics-cut selection audits (<code>step_020q</code>).</li>
  </ul>
 
  <p>
